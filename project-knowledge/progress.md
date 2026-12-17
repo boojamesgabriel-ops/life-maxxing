@@ -62,3 +62,7 @@ Chronological record of research, technical verifications, decisions, and verifi
 - **`2026-12-18 00:07 +08:00` — Locked In News Engine (`D-008`) & TradeLocker / Alpha Capital Group (`D-009`)**
   - Verified TradeLocker OpenAPI (`public-api.tradelocker.com/llms.txt`, `/trade/config`, `/ordersHistory` leg grouping by `positionId`) and Alpha Capital Group setup (`ALPHACAP` on `demo.tradelocker.com`, `$5,000` Alpha Pro 10% parameters: `$250` 5% daily limit, `$4,500` 10% static floor, `-5m/+5m` High-Impact news rule).
   - Locked in `D-008` and `D-009` across `project-knowledge/`; all 4 external data pipelines are now finalized, leaving App 1's screen/feature blueprint as the final planning step before building.
+
+- **`2026-12-18 00:16 +08:00` — Locked In App 1 Five-Screen Blueprint (`D-010`) & Design-First Gate (`D-011`)**
+  - Locked in App 1's 5-screen functional blueprint + persistent top Global Market Strip (`D-010`) and established the UI/UX design-first gate (`D-011`).
+  - Functional planning is 100% complete; zero code touched, standing by for user signal to begin the design phase.

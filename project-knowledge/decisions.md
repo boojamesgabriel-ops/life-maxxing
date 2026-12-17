@@ -104,3 +104,27 @@ All material product, UX, and engineering decisions for **Life Maxxing** are rec
   3. **Round-Trip Reconstruction & Live Equity:** Group filled `/ordersHistory` legs by `positionId` (weighted-average partial exits) using `/instruments` contract specs for gross P&L, pull live balance/equity from `/trade/accounts/{id}/state`, and allow manual fee/CSV adjustments for overnight swaps.
   4. **Pre-Set `$5,000` Alpha Pro 10% Guardrails:** Starting balance `$5,000`; `5%` (`$250`) Daily Loss Limit tracker; `10%` (`$500`) Static Max Drawdown (`$4,500` permanent hard floor); Phase 1 (`10%` / `$500`) & Phase 2 (`5%` / `$250`) target progress; and automatic `-5m` to `+5m` High-Impact news trade flagging for Funded compliance.
 - **Rationale:** Matches the user's exact platform and prop rules while staying 100% compliant and safe on the user's local machine.
+
+---
+
+## D-010: App 1 Five-Screen Functional Blueprint & Global Market Strip
+- **Date:** `2026-12-18`
+- **Status:** Accepted (Locked In)
+- **Context:** All 4 external data pipelines (`Upwell`, `Tarsi Cloud`, `TradeLocker ALPHACAP`, and `Forex Factory + Breaking Wire`) are locked in, and the user approved the proposed 5-screen App 1 functional layout.
+- **Decision:** Lock in the following functional scope for App 1 (Mac Command Center):
+  - **Persistent Top Global Strip:** Live `Asian / London / New York` sessions (`Asia/Manila` `+08:00` clock), USD Red-Folder countdown (amber at `30m`, red during Alpha Capital `-5m` to `+5m` window), and sync health pills (`TradeLocker`, `Tarsi Cloud`, `Upwell`, `News Wire`).
+  - **Screen 1 — Command Center ("LARPer" Overall Progress):** Net Liquid Capital (`₱ / $` toggle), Alpha Capital Equity & Target %, 30D Trading Win Rate & Profit Factor, 30D Upwell Consistency % & Active Streak, interactive Equity & Capital Curve, 365-Day Execution Heatmap, Cross-Domain Alpha Correlations (habits/mood vs. trading win rate & P&L, news vs. non-news performance), and 1-click Snapshot / Privacy Mode (`$ / ₱` $\rightarrow$ `%` & `R`).
+  - **Screen 2 — Trading Journal & `$5,000` Alpha Pro Risk Desk:** Alpha Pro 10% guardrail bars (`$250` 5% daily limit, `$500` 10% static max drawdown / `$4,500` floor, Phase 1 `$500` / Phase 2 `$250` targets + 3 min trading days), auto-synced `ALPHACAP` trade log with `-5m/+5m` news flags, Trade Enrichment Drawer (Setup tag, Rule Checklist `Discipline %`, Emotion tag, Before/After chart screenshots, post-trade lesson), and Edge Breakdown by Pair/Session/Setup/Emotion.
+  - **Screen 3 — Wealth, Tarsi Cloud & Savings Milestones:** Dual-currency summary (`₱` Tarsi + `$` Trading + live `USD/PHP` FX rate), custom Savings Milestones (+ synced Tarsi goals) with pace-based ETA, and Where My Money Goes category breakdown, burn rate, recurring drains, and searchable transaction feed.
+  - **Screen 4 — News & Tape-Bomb Desk:** USD Red-Folder calendar (`Asia/Manila`) with `Forecast`, `Previous`, and live `Actual`, Forex Factory-style Specs & Polarity Verdict Drawer (`BULLISH USD` / `BEARISH USD` / `IN-LINE`), and FinancialJuice + CNBC Breaking Market Wire with editable High-Shock keyword alerts.
+  - **Screen 5 — Daily Journal & Habits Overview (+ Future LLM Slot):** Upwell daily snapshot card (8 habits respecting weekly/daily targets, mood `1–5`, pending to-dos) auto-attached alongside daily Trading P&L and Tarsi spend, structured Morning Thesis & Evening Debrief with full-text search, and future-ready LLM Coach configuration slot.
+- **Rationale:** Covers every personal-performance, trading, finance, and news workflow cleanly across 5 focused views without feature bloat.
+
+---
+
+## D-011: UI/UX Design Phase Precedes Any Coding
+- **Date:** `2026-12-18`
+- **Status:** Accepted
+- **Context:** Functional requirements and data pipelines are 100% locked in, and the user specified that UI/UX design must come first before any implementation code is written.
+- **Decision:** Keep all application coding paused after `D-010`. When the user initiates it, run a dedicated UI/UX design phase first before writing or modifying any application code.
+- **Rationale:** Ensures layout, hierarchy, visual system, and interaction ergonomics are fully aligned before engineering begins.

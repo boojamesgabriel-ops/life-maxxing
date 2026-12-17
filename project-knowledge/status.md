@@ -1,7 +1,7 @@
 # Project Status
 
-**Last Updated:** `2026-12-18 00:07 +08:00` (`Asia/Manila`)  
-**Current Phase:** **Planning — Data Sources Locked; App 1 Screen & Feature Sign-Off Next** *(Coding remains paused until App 1 UI/features are approved and user gives the explicit green light to build)*
+**Last Updated:** `2026-12-18 00:16 +08:00` (`Asia/Manila`)  
+**Current Phase:** **Functional Planning Complete (100% Locked In) — Standing By for UI/UX Design Phase (No Coding Yet)**
 
 ---
 
@@ -13,8 +13,9 @@
 | **2. Tarsi Pro (`Tarsi Cloud`) & Wealth** | **Locked In** | Apple Sign-In one-time Private-window session link $\rightarrow$ 100% automatic read-only Supabase background polling (`app_profiles` / `profile_snapshots`). Native `PHP ₱` (Tarsi) + `USD $` (Trading) live FX conversion, **Savings Milestones**, and **Where My Money Goes** spending breakdown. |
 | **3. Market News (Forex Factory + Wire)** | **Locked In** | `USD` Red-Folder (`High`) default; `30m` & `5m` pre-news alerts + `+5m` ACG window; live `Actual` + explanations + polarity-aware `Bullish/Bearish USD` verdict via TradingView calendar JSON; unscheduled breaking shocks via FinancialJuice & CNBC RSS keyword radar. |
 | **4. Broker Sync (TradeLocker / ACG)** | **Locked In** | Exclusively **TradeLocker** (`ALPHACAP` on `demo.tradelocker.com`, strictly read-only `GET`). Round-trip trade reconstruction via `positionId` + live equity from `/state`; pre-set **`$5,000` Alpha Pro 10%** guardrails (`$250` 5% daily limit, `$4,500` 10% static floor, `-5m/+5m` news flagging). |
-| **5. App 1 Screens & Features (incl. LARPer)** | **Next Step** | All 4 third-party data pipelines are locked in. Next: review and sign off on App 1's 5 screens (LARPer Command Center, Trading Journal, Wealth & Milestones, News Desk, Daily Journal) before green-lighting implementation. |
-| **6. LLM Integration** | **Deferred (Future)** | Future addition; v1 will only expose clean data/service boundaries for later LLM hook-up. |
+| **5. App 1 Screens & Features (incl. LARPer)** | **Locked In (`D-010`)** | 5-screen App 1 layout + persistent top Market & News strip approved (Command Center, Trading Journal & `$5K` Risk Desk, Wealth & Milestones, News & Tape-Bomb Desk, Daily Journal & Habits Overview). |
+| **6. UI/UX Design Spec** | **Up Next (On User Signal)** | Precedes any coding per `D-011`. Waiting for user signal to begin visual/UI design. |
+| **7. LLM Integration** | **Deferred (Future)** | Future addition; v1 will only expose clean data/service boundaries for later LLM hook-up. |
 
 ---
 

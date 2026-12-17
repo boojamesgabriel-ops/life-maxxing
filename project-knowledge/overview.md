@@ -69,10 +69,15 @@ Rather than replacing **Upwell** on iPhone (preserving its native iOS widgets, 5
 - **Scheduled Macro (Forex Factory + TradingView):** Pulls `nfs.faireconomy.media/ff_calendar_thisweek.json` (schedule & Red-Folder classification, cached locally) paired with `economic-calendar.tradingview.com/events` for live post-release `Actual` numbers and indicator descriptions. Defaults to **`USD` + `High` (Red Folder)** in `Asia/Manila` (`+08:00`), firing macOS Desktop + Browser notifications and an in-app countdown banner at **`30m` and `5m` before release** (staying active through **`+5m` post-release**). Includes Forex Factory-style explanations, polarity-aware *Usual Effect* rules, and automatic **`BULLISH USD` / `BEARISH USD` / `IN-LINE`** verdict badges.
 - **Breaking Market Wire ("Tape-Bomb Radar"):** Polls **FinancialJuice RSS** and **CNBC Top News RSS** every 2–3 minutes for unscheduled market-moving shocks (e.g., legal/export-control scandals, tariffs, emergency Fed remarks, geopolitical escalations), triggering desktop alerts only on editable High-Shock keywords/tickers.
 
-### 5. "LARPer" Executive Command Center
+### 5. "LARPer" Executive Command Center *(Locked In)*
 - **Aesthetic**: Sleek Executive / Main-Character Command Center—ultra-clean dark institutional aesthetic focusing on net capital, equity curve, goal velocity, habit consistency heatmaps, and cross-domain correlations (e.g., trading win rate vs. Upwell habit execution and mood).
 - **Strict Non-Goal**: Zero RPG or gamified elements (no XP bars, character levels, quests, or fantasy ranks).
+- **5-Screen App 1 Structure (`D-010`) + Persistent Top Global Strip**:
+  - **Top Global Strip**: Live `Asian / London / New York` sessions (`Asia/Manila` `+08:00`), USD Red-Folder countdown (amber `30m`, red during ACG `-5m/+5m`), and sync health pills (`TradeLocker`, `Tarsi Cloud`, `Upwell`, `News Wire`).
+  - **Screen 1 — Command Center ("LARPer" Overall Progress)**: Net Liquid Capital (`₱ / $` toggle), Alpha Capital Equity & Target %, 30D Trading Win Rate & Profit Factor, 30D Upwell Consistency % & Streak, Equity & Capital Curve, 365-Day Execution Heatmap, Cross-Domain Alpha Correlations, and 1-click Snapshot / Privacy Mode (`$ / ₱` $\rightarrow$ `%` & `R`).
+  - **Screen 2 — Trading Journal & `$5,000` Alpha Pro Risk Desk**: Live `$250` daily / `$500` static drawdown (`$4,500` floor) & Phase 1/2 bars, auto-synced `ALPHACAP` trade log with `-5m/+5m` news flags, Trade Enrichment Drawer (Setup, Rule Checklist `Discipline %`, Emotion, Before/After screenshots, lesson), and Edge Breakdown.
+  - **Screen 3 — Wealth, Tarsi Cloud & Savings Milestones**: Dual-currency summary (`₱` + `$` + live `USD/PHP` FX), Savings Milestones with pace-based ETA, and Where My Money Goes category breakdown, burn rate, recurring drains, and searchable ledger.
+  - **Screen 4 — News & Tape-Bomb Desk**: USD Red-Folder calendar (`Asia/Manila`) with live `Actual`, Specs & Polarity Verdict Drawer (`BULLISH USD` / `BEARISH USD` / `IN-LINE`), and FinancialJuice + CNBC Breaking Market Wire.
 
-### 6. Daily Journal & Future LLM Slot
-- Daily reflection & market thesis log auto-linked to that day's Upwell habits/mood, Tarsi spending, and trading P&L.
-- Designed with a clean integration boundary so an LLM performance/trading coach can be plugged in later.
+### 6. Daily Journal & Future LLM Slot *(Locked In)*
+- **Screen 5 — Daily Journal & Habits Overview**: Upwell daily snapshot card (8 habits respecting weekly/daily targets, mood `1–5`, pending to-dos) auto-attached alongside daily Trading P&L and Tarsi spend, structured Morning Thesis & Evening Debrief with full-text search, and a clean integration boundary for an LLM performance/trading coach in a future iteration.
