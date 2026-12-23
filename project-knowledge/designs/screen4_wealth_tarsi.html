@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Maxxing — Screen 4 Wealth &amp; Tarsi</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      letter-spacing: -0.011em;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    @keyframes floatUpSmooth {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      } else if (kind === 'month' && activeMonthData) {
+        modalCard.style.maxWidth = '620px';
+        const d = activeMonthData;
+        const saveRate = Math.round((d.save / d.earn) * 100);
+        ovTag.textContent = 'MONEY STATEMENT';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${saveRate}% savings rate`;
+        ovTitle.textContent = `${d.full} Breakdown`;
+        ovSub.textContent = 'Monthly earnings, spendings & net savings summary from Tarsi';
+        ovFooter.textContent = `Net saved in ${d.m}: ${fmtMoney(d.save)} (${saveRate}% of ${fmtMoney(d.earn)})`;
+
+        const spendRatio = d.spend / 28400;
+        const earnRatio = d.earn / 55300;
+        const monthCats = [
+          { name: 'Food & Dining',     amt: Math.round(9656 * spendRatio) },
+          { name: 'Bills & Utilities', amt: Math.round(7952 * spendRatio) },
+          { name: 'Transport',         amt: Math.round(5112 * spendRatio) },
+          { name: 'Subscriptions',     amt: Math.round(3408 * spendRatio) },
+          { name: 'Personal & Health', amt: Math.round(2272 * spendRatio) }
+        ];
+        const monthIncomes = [
+          { name: 'Alpha / Client Settlement', amt: Math.round(28500 * earnRatio) },
+          { name: 'Freelance Retainer',        amt: Math.round(25600 * earnRatio) },
+          { name: 'High-Yield Interest',       amt: Math.max(800, d.earn - Math.round(28500 * earnRatio) - Math.round(25600 * earnRatio)) }
+        ];
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Earnings</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(d.earn)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Spendings</div>
+              <div class="text-base font-bold text-rose-400 mt-0.5">${fmtMoney(d.spend)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Savings</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(d.save)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Top Inflows (${d.m})</div>
+              ${monthIncomes.map((inc) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${inc.name}</span>
+                  <span class="font-semibold text-emerald-400 num shrink-0">${fmtMoney(inc.amt, true)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Spending Breakdown (${d.m})</div>
+              ${monthCats.map((c) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${c.name}</span>
+                  <span class="font-semibold text-[#FAFAFA] num shrink-0">${fmtMoney(c.amt)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+    .float-card {
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatUpSmooth 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes squarePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translate3d(0, 12px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+      } else if (kind === 'month' && activeMonthData) {
+        modalCard.style.maxWidth = '620px';
+        const d = activeMonthData;
+        const saveRate = Math.round((d.save / d.earn) * 100);
+        ovTag.textContent = 'MONEY STATEMENT';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${saveRate}% savings rate`;
+        ovTitle.textContent = `${d.full} Breakdown`;
+        ovSub.textContent = 'Monthly earnings, spendings & net savings summary from Tarsi';
+        ovFooter.textContent = `Net saved in ${d.m}: ${fmtMoney(d.save)} (${saveRate}% of ${fmtMoney(d.earn)})`;
+
+        const spendRatio = d.spend / 28400;
+        const earnRatio = d.earn / 55300;
+        const monthCats = [
+          { name: 'Food & Dining',     amt: Math.round(9656 * spendRatio) },
+          { name: 'Bills & Utilities', amt: Math.round(7952 * spendRatio) },
+          { name: 'Transport',         amt: Math.round(5112 * spendRatio) },
+          { name: 'Subscriptions',     amt: Math.round(3408 * spendRatio) },
+          { name: 'Personal & Health', amt: Math.round(2272 * spendRatio) }
+        ];
+        const monthIncomes = [
+          { name: 'Alpha / Client Settlement', amt: Math.round(28500 * earnRatio) },
+          { name: 'Freelance Retainer',        amt: Math.round(25600 * earnRatio) },
+          { name: 'High-Yield Interest',       amt: Math.max(800, d.earn - Math.round(28500 * earnRatio) - Math.round(25600 * earnRatio)) }
+        ];
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Earnings</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(d.earn)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Spendings</div>
+              <div class="text-base font-bold text-rose-400 mt-0.5">${fmtMoney(d.spend)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Savings</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(d.save)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Top Inflows (${d.m})</div>
+              ${monthIncomes.map((inc) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${inc.name}</span>
+                  <span class="font-semibold text-emerald-400 num shrink-0">${fmtMoney(inc.amt, true)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Spending Breakdown (${d.m})</div>
+              ${monthCats.map((c) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${c.name}</span>
+                  <span class="font-semibold text-[#FAFAFA] num shrink-0">${fmtMoney(c.amt)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+    .square-pop {
+      animation: squarePop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes barRiseY {
+      0% { transform: scaleY(0); }
+      100% { transform: scaleY(1); }
+    }
+    .vbar-rise {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: barRiseY 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    @keyframes ringSweep {
+      0% { stroke-dashoffset: 100; }
+    }
+    .goal-ring-flow {
+      animation: ringSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+    }
+
+    @keyframes barGrowX {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .bar-grow {
+      transform-origin: left center;
+      animation: barGrowX 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .pitch-card {
+      background: #0B0B0D;
+      border: 1px solid #18181D;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .kpi-interactive {
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .kpi-interactive:hover {
+      background: #0F0F14;
+      border-color: #2B2B36;
+      transform: translateY(-2px);
+    }
+
+    .physical-card {
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .physical-card:hover {
+      transform: translateY(-3px) scale(1.01);
+    }
+    .physical-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 130%;
+      background: radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+    .physical-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      bottom: -48px;
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 70%);
+      pointer-events: none;
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #202028;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#050506] text-[#F4F4F6] antialiased selection:bg-white/15 m-0 p-0">
+  <div class="min-h-screen sm:h-screen sm:overflow-hidden flex flex-col sm:flex-row relative">
+
+    <!-- LEFT SIDEBAR NAVIGATION (9 Tabs) -->
+    <aside id="sidebar" class="w-full sm:w-[198px] sm:h-screen shrink-0 bg-[#08080A] border-b sm:border-b-0 sm:border-r border-[#16161B] flex flex-col justify-between transition-all duration-200 z-20">
+      <div>
+        <div class="h-14 px-3.5 flex items-center justify-between border-b border-[#16161B]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="float-card w-6 h-6 rounded-md bg-[#F4F4F6] text-[#050506] font-bold text-xs flex items-center justify-center shrink-0" style="animation-delay: 20ms;">
+              LM
+            </div>
+            <div class="nav-label truncate">
+              <div data-fast-type class="text-xs font-semibold text-[#F4F4F6] leading-none">Life Maxxing</div>
+              <div data-fast-type class="text-xs text-[#6E6E77] leading-none mt-1">macOS · Local</div>
+            </div>
+          </div>
+          <button id="collapseBtn" type="button" title="Collapse Sidebar" class="hidden sm:flex w-5 h-5 rounded items-center justify-center text-[#6E6E77] hover:text-[#F4F4F6] hover:bg-white/5 text-xs cursor-pointer">
+            «
+          </button>
+        </div>
+
+        <nav class="p-2 flex sm:flex-col gap-0.5 overflow-x-auto">
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 30ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Overview</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 55ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span data-fast-type class="nav-label truncate">Trading Desk</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 80ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/></svg>
+            <span data-fast-type class="nav-label truncate">News</span>
+          </button>
+
+          <!-- 4. Wealth & Tarsi (ACTIVE) -->
+          <button type="button" class="float-card nav-item relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#131318] text-[#F4F4F6] text-xs font-medium shrink-0 cursor-pointer border border-[#22222A]" style="animation-delay: 105ms;">
+            <span class="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#F4F4F6]"></span>
+            <svg class="w-4 h-4 shrink-0 text-[#F4F4F6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-fast-type class="nav-label truncate">Wealth &amp; Tarsi</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 130ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-fast-type class="nav-label truncate">Habits &amp; Upwell</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 155ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-fast-type class="nav-label truncate">Journal &amp; Psychology</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 180ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-fast-type class="nav-label truncate">GitHub Projects</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 205ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-fast-type class="nav-label truncate">Analytics</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 230ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><polyline points="8.5 12.5 7 22 12 19 17 22 15.5 12.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Certificates</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden sm:flex flex-col gap-2 p-2.5 border-t border-[#16161B]">
+        <div class="float-card nav-label px-2.5 py-2 rounded-lg bg-[#0D0D11] border border-[#18181F]" style="animation-delay: 260ms;">
+          <div class="flex items-center justify-between text-xs">
+            <span data-fast-type class="text-[#7D808A]">Tarsi Cloud</span>
+            <span data-fast-type class="text-emerald-400 font-medium">Synced ●</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-xs text-[#6E6E77] num">
+            <span data-fast-type>Read-Only</span>
+            <span data-fast-type>$1 = ₱58.65</span>
+          </div>
+        </div>
+
+        <div class="float-card flex items-center gap-1" style="animation-delay: 280ms;">
+          <button id="syncBtn" type="button" class="flex-1 py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs font-medium text-[#D4D4D8] cursor-pointer transition-colors">
+            <span data-fast-type>↻ Sync Tarsi</span>
+          </button>
+          <button id="privacyBtn" type="button" title="Toggle Privacy Mode" class="py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            👁
+          </button>
+          <button type="button" title="Tarsi Session & JSON Backup" class="py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            ⚙
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN SCROLLABLE STAGE -->
+    <main class="flex-1 min-w-0 sm:h-screen sm:overflow-y-auto thin-scroll">
+      <div class="max-w-[1260px] mx-auto px-5 py-4 space-y-4 pb-12">
+
+        <!-- 1. HEADER -->
+        <header class="flex flex-wrap items-start justify-between gap-3 pb-2.5 border-b border-[#14141A]">
+          <div>
+            <button id="replayIntroBtn" type="button" title="Click to replay screen intro" class="flex items-center gap-1.5 text-left cursor-pointer">
+              <span id="typewriterText" class="text-xl md:text-[23px] font-bold tracking-tight text-[#FAFAFA]"></span>
+              <span id="headerCursor" class="inline-block w-[3px] h-5 bg-[#FAFAFA] cursor-blink shrink-0"></span>
+            </button>
+            <div data-fast-type class="text-xs text-[#8A8A93] mt-0.5">Saturday, December 19 · Tarsi Cloud Auto-Sync</div>
+          </div>
+
+          <div class="float-card flex flex-wrap items-center gap-2 pt-0.5 text-xs" style="animation-delay: 90ms;">
+            <div class="px-2.5 py-1.5 rounded-lg bg-[#0E0E12] border border-[#1B1B22] text-[#A1A1AA] num">
+              $1 = ₱58.65
+            </div>
+            <div id="ccyToggle" class="flex items-center bg-[#09090C] p-0.5 rounded-lg border border-[#1C1C24] font-medium">
+              <button data-ccy="PHP" type="button" class="px-2.5 py-1 rounded-md bg-[#F4F4F6] text-[#050506] cursor-pointer">₱ PHP</button>
+              <button data-ccy="USD" type="button" class="px-2.5 py-1 rounded-md text-[#8A8A93] hover:text-white cursor-pointer">$ USD</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- 2. ROW 1 (DIRECTLY BELOW HEADER): MONEY STATEMENT (GROUPED 3-BAR GRAPH) -->
+        <section class="float-card pitch-card rounded-2xl p-4 space-y-2.5" style="animation-delay: 60ms;">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span data-fast-type class="text-sm md:text-base font-semibold text-[#FAFAFA]">Money Statement</span>
+                <span class="text-xs text-[#6E6E77]">· Hover or click any month for breakdown</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 mt-1.5 text-xs num">
+                <span class="text-[#A1A1AA]">Earnings <strong id="hdrEarn" class="text-[#FAFAFA] ml-1">₱55,300</strong></span>
+                <span class="text-[#A1A1AA]">Spendings <strong id="hdrSpend" class="text-rose-400 ml-1">₱28,400</strong></span>
+                <span class="text-[#A1A1AA]">Savings <strong id="hdrSave" class="text-emerald-400 ml-1">₱26,900</strong></span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <!-- Clickable Series Visibility Pills -->
+              <div id="seriesToggles" class="flex items-center gap-1.5">
+                <button data-series="earnings" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16161D] border border-[#282834] text-[#FAFAFA] cursor-pointer">
+                  <span class="w-2 h-2 rounded-full bg-[#F4F4F6]"></span>
+                  <span>Earnings</span>
+                </button>
+                <button data-series="spendings" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16161D] border border-[#282834] text-[#FAFAFA] cursor-pointer">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                  <span>Spendings</span>
+                </button>
+                <button data-series="savings" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16161D] border border-[#282834] text-[#FAFAFA] cursor-pointer">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Savings</span>
+                </button>
+              </div>
+
+              <!-- Range Selector -->
+              <div id="chartRanges" class="flex items-center gap-0.5 bg-[#070709] p-0.5 rounded-lg border border-[#1B1B22]">
+                <button data-range="6M" type="button" class="px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer">6M</button>
+                <button data-range="1Y" type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">1Y</button>
+                <button data-range="ALL" type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">All</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative h-[255px] select-none">
+            <svg id="cashflowLineSvg" viewBox="0 0 920 255" class="w-full h-full block overflow-hidden" preserveAspectRatio="none"></svg>
+
+            <!-- Hover-Only Floating Tooltip -->
+            <div id="lineTooltip" class="hidden pointer-events-none absolute top-2 px-3 py-2 rounded-xl border border-white/10 bg-[#18181D]/95 backdrop-blur-md shadow-2xl transition-all duration-75 text-xs space-y-1 min-w-[165px]">
+              <div id="ltMonth" class="text-[#A1A1AA] font-semibold pb-0.5 border-b border-white/5"></div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5 text-[#E4E4E7]"><i class="w-2 h-2 rounded-full bg-[#F4F4F6] inline-block"></i>Earnings</span>
+                <span id="ltEarn" class="font-semibold text-[#FAFAFA] num"></span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5 text-[#E4E4E7]"><i class="w-2 h-2 rounded-full bg-rose-400 inline-block"></i>Spendings</span>
+                <span id="ltSpend" class="font-semibold text-rose-400 num"></span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex items-center gap-1.5 text-[#E4E4E7]"><i class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></i>Savings</span>
+                <span id="ltSave" class="font-semibold text-emerald-400 num"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ROW 2: 4 INTERACTIVE HEADLINE KPIs (Click any card to open its drilldown overlay) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- KPI 1: Total Accounts (Opens Tarsi Physical Credit Cards Gallery) -->
+          <button data-overlay="accounts" type="button" class="group float-card pitch-card kpi-interactive rounded-2xl px-4 py-3.5 flex flex-col justify-between text-left cursor-pointer" style="animation-delay: 105ms;">
+            <div class="flex items-center justify-between w-full text-xs text-[#8A8A93]">
+              <span data-fast-type class="font-medium group-hover:text-[#FAFAFA] transition-colors">Total Accounts</span>
+              <span class="text-emerald-400 font-medium num">+9.5%</span>
+            </div>
+            <div id="kpiAccounts" class="text-xl font-bold text-[#FAFAFA] num mt-2">₱142,500</div>
+            <div class="flex items-center justify-between w-full mt-1.5 pt-1.5 border-t border-white/[0.04] text-xs">
+              <span data-fast-type class="text-[#6E6E77]">4 cards &amp; accounts</span>
+              <span class="text-[#8A8A93] group-hover:text-[#FAFAFA] font-medium transition-colors">View cards ↗</span>
+            </div>
+          </button>
+
+          <!-- KPI 2: Monthly Incomes (Opens Monthly Income Breakdown Overlay) -->
+          <button data-overlay="incomes" type="button" class="group float-card pitch-card kpi-interactive rounded-2xl px-4 py-3.5 flex flex-col justify-between text-left cursor-pointer" style="animation-delay: 140ms;">
+            <div class="flex items-center justify-between w-full text-xs text-[#8A8A93]">
+              <span data-fast-type class="font-medium group-hover:text-[#FAFAFA] transition-colors">Monthly Incomes</span>
+              <span class="text-[#A1A1AA] num">Dec</span>
+            </div>
+            <div id="kpiIncomes" class="text-xl font-bold text-[#FAFAFA] num mt-2">₱55,300</div>
+            <div class="flex items-center justify-between w-full mt-1.5 pt-1.5 border-t border-white/[0.04] text-xs">
+              <span data-fast-type class="text-[#6E6E77]">3 inflow entries</span>
+              <span class="text-[#8A8A93] group-hover:text-[#FAFAFA] font-medium transition-colors">Breakdown ↗</span>
+            </div>
+          </button>
+
+          <!-- KPI 3: Category Budgets (Opens Category Budget Breakdown Overlay) -->
+          <button data-overlay="budgets" type="button" class="group float-card pitch-card kpi-interactive rounded-2xl px-4 py-3.5 flex flex-col justify-between text-left cursor-pointer" style="animation-delay: 175ms;">
+            <div class="flex items-center justify-between w-full text-xs text-[#8A8A93]">
+              <span data-fast-type class="font-medium group-hover:text-[#FAFAFA] transition-colors">Category Budgets</span>
+              <span class="text-[#D4D4D8] font-medium num">78% used</span>
+            </div>
+            <div id="kpiBudgets" class="text-xl font-bold text-[#FAFAFA] num mt-2">₱28,400</div>
+            <div class="flex items-center justify-between w-full mt-1.5 pt-1.5 border-t border-white/[0.04] text-xs">
+              <span id="kpiBudgetsSub" class="text-[#6E6E77] num truncate">of ₱36,500 cap</span>
+              <span class="text-[#8A8A93] group-hover:text-[#FAFAFA] font-medium shrink-0 transition-colors">Breakdown ↗</span>
+            </div>
+          </button>
+
+          <!-- KPI 4: Remaining Debts (Opens Remaining Debts Breakdown Overlay) -->
+          <button data-overlay="debts" type="button" class="group float-card pitch-card kpi-interactive rounded-2xl px-4 py-3.5 flex flex-col justify-between text-left cursor-pointer" style="animation-delay: 210ms;">
+            <div class="flex items-center justify-between w-full text-xs text-[#8A8A93]">
+              <span data-fast-type class="font-medium group-hover:text-[#FAFAFA] transition-colors">Remaining Debts</span>
+              <span class="text-emerald-400 font-medium num">63% paid</span>
+            </div>
+            <div id="kpiDebts" class="text-xl font-bold text-rose-400 num mt-2">₱18,500</div>
+            <div class="flex items-center justify-between w-full mt-1.5 pt-1.5 border-t border-white/[0.04] text-xs">
+              <span id="kpiDebtsSub" class="text-[#6E6E77] num truncate">of ₱50,000 · 2 active</span>
+              <span class="text-[#8A8A93] group-hover:text-[#FAFAFA] font-medium shrink-0 transition-colors">Breakdown ↗</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- 4. ROW 3: TARSI GOALS / SAVINGS MILESTONES -->
+        <section class="float-card pitch-card rounded-2xl p-4 flex flex-col justify-between space-y-3" style="animation-delay: 245ms;">
+          <div class="flex items-center justify-between text-xs pb-2 border-b border-[#16161D]">
+            <span data-fast-type class="text-sm font-semibold text-[#FAFAFA]">Tarsi Goals</span>
+            <span id="goalsPaceBadge" class="text-emerald-400 font-medium num">Avg savings pace: ₱24,500 / mo</span>
+          </div>
+
+          <div id="tarsiGoalsList" class="space-y-3"></div>
+        </section>
+
+        <!-- 5. ROW 4: READ-ONLY TARSI LEDGER (Incomes, Expenses, Debt Payments) -->
+        <section class="float-card pitch-card rounded-2xl p-4 space-y-3" style="animation-delay: 310ms;">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#17171E]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-fast-type class="text-sm font-semibold text-[#FAFAFA]">Tarsi Ledger</span>
+              <span class="text-xs text-[#6E6E77]">Read-only sync from iPhone</span>
+              <button id="activeCatPill" type="button" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-xs text-[#FAFAFA] cursor-pointer hover:bg-white/15">
+                <span id="activeCatName"></span>
+                <span class="text-[#A1A1AA]">✕</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input id="ledgerSearch" type="text" placeholder="Search transactions..." class="px-3 py-1 rounded-lg bg-[#070709] border border-[#1E1E26] text-[#FAFAFA] placeholder-[#52525B] focus:outline-none focus:border-[#3A3A48] w-44" />
+              <div id="ledgerTabs" class="flex items-center gap-0.5 bg-[#070709] p-0.5 rounded-lg border border-[#1B1B22]">
+                <button data-ltype="all" type="button" class="px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer">All</button>
+                <button data-ltype="income" type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">Incomes</button>
+                <button data-ltype="expense" type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">Expenses</button>
+                <button data-ltype="debt" type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">Debts</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ledgerRows" class="divide-y divide-[#14141B]"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- INTERACTIVE KPI OVERLAY MODAL (Accounts Cards · Monthly Incomes · Category Budgets · Remaining Debts) -->
+    <div id="wealthOverlayWrap" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/72 backdrop-blur-[4px]">
+      <div id="wealthOverlayCard" class="square-pop w-full max-w-[680px] max-h-[88vh] rounded-2xl bg-[#0D0D11] border border-[#262632] shadow-[0_30px_100px_rgba(0,0,0,0.92)] flex flex-col overflow-hidden">
+        <!-- Overlay Header -->
+        <div class="px-5 py-4 border-b border-[#1B1B24] flex items-start justify-between gap-3 shrink-0">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="ovTag" class="px-2 py-0.5 rounded-md bg-[#171720] border border-[#282836] text-xs font-medium text-[#A1A1AA]"></span>
+              <span id="ovHeadlineRight" class="text-xs font-semibold num"></span>
+            </div>
+            <h3 id="ovTitle" class="text-base md:text-lg font-bold text-[#FAFAFA] mt-1"></h3>
+            <p id="ovSubtitle" class="text-xs text-[#7D808A] mt-0.5"></p>
+          </div>
+          <button id="closeOverlayBtn" type="button" class="w-7 h-7 rounded-lg bg-[#16161E] hover:bg-[#22222E] text-[#A1A1AA] hover:text-white text-xs cursor-pointer shrink-0">✕</button>
+        </div>
+
+        <!-- Overlay Dynamic Body -->
+        <div id="ovBody" class="p-5 overflow-y-auto thin-scroll space-y-4"></div>
+
+        <!-- Overlay Footer -->
+        <div class="px-5 py-3 border-t border-[#191922] bg-[#0A0A0E] flex items-center justify-between gap-3 text-xs shrink-0">
+          <span id="ovFooterNote" class="text-[#7D808A] num"></span>
+          <button id="doneOverlayBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#F4F4F6] text-[#050506] font-semibold cursor-pointer hover:bg-white transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 1. HEADER TYPEWRITER
+    const HEADER_TEXT = "Wealth & Tarsi";
+    let hdrTimer = null;
+    function runHeaderTypewriter() {
+      clearTimeout(hdrTimer);
+      const el = document.getElementById('typewriterText');
+      const cur = document.getElementById('headerCursor');
+      el.textContent = '';
+      cur.style.display = 'inline-block';
+      let i = 0;
+      function tick() {
+        if (i <= HEADER_TEXT.length) {
+          el.textContent = HEADER_TEXT.slice(0, i);
+          i++;
+          hdrTimer = setTimeout(tick, 45);
+        } else {
+          hdrTimer = setTimeout(() => { cur.style.display = 'none'; }, 160);
+        }
+      }
+      tick();
+    }
+
+    // 2. FAST ZERO-JITTER TYPING
+    let fastTimers = [];
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function runFastTyping() {
+      fastTimers.forEach((t) => clearTimeout(t));
+      fastTimers = [];
+      document.querySelectorAll('[data-fast-type]').forEach((el, idx) => {
+        if (!el.dataset.origText) el.dataset.origText = el.textContent.trim();
+        const full = el.dataset.origText;
+        if (!full) return;
+        el.innerHTML = `<span style="opacity:0">${esc(full)}</span>`;
+        let pos = 0;
+        const start = setTimeout(() => {
+          function step() {
+            pos++;
+            if (pos < full.length) {
+              el.innerHTML = `${esc(full.slice(0, pos))}<span style="opacity:0">${esc(full.slice(pos))}</span>`;
+              fastTimers.push(setTimeout(step, 14));
+            } else {
+              el.textContent = full;
+            }
+          }
+          step();
+        }, 45 + Math.min(idx * 8, 260));
+        fastTimers.push(start);
+      });
+    }
+
+    // 3. SIDEBAR COLLAPSE, CURRENCY & PRIVACY STATE
+    let collapsed = false;
+    let ccy = 'PHP'; // 'PHP' | 'USD'
+    let isPrivate = false;
+    let activeOverlay = null; // 'accounts' | 'incomes' | 'budgets' | 'debts' | 'month' | null
+    let activeMonthData = null;
+    const FX = 58.65;
+
+    document.getElementById('collapseBtn').onclick = () => {
+      collapsed = !collapsed;
+      document.getElementById('sidebar').style.width = collapsed ? '56px' : '198px';
+      document.getElementById('collapseBtn').textContent = collapsed ? '»' : '«';
+      document.querySelectorAll('.nav-label').forEach((el) => {
+        el.style.display = collapsed ? 'none' : '';
+      });
+    };
+
+    function fmtMoney(php, signed = false) {
+      if (isPrivate) return '••••••';
+      const val = ccy === 'USD' ? Math.round(php / FX) : Math.round(php);
+      const sym = ccy === 'USD' ? '$' : '₱';
+      const prefix = signed ? (val > 0 ? '+' : val < 0 ? '-' : '') : (val < 0 ? '-' : '');
+      return `${prefix}${sym}${Math.abs(val).toLocaleString()}`;
+    }
+
+    function fmtAxis(php) {
+      if (isPrivate) return `${Math.round((php / 65000) * 100)}%`;
+      if (ccy === 'USD') return `$${Math.round(php / FX)}`;
+      return php === 0 ? '₱0' : `₱${Math.round(php / 1000)}k`;
+    }
+
+    // 4. ROW 1: MONEY STATEMENT GROUPED 3-BAR GRAPH (Earnings, Spendings, Savings)
+    const SERIES_1Y = [
+      { m: 'Jan', full: 'January 2026',   earn: 39000, spend: 24500, save: 14500 },
+      { m: 'Feb', full: 'February 2026',  earn: 41200, spend: 23800, save: 17400 },
+      { m: 'Mar', full: 'March 2026',     earn: 43000, spend: 27400, save: 15600 },
+      { m: 'Apr', full: 'April 2026',     earn: 42500, spend: 25200, save: 17300 },
+      { m: 'May', full: 'May 2026',       earn: 46800, spend: 26100, save: 20700 },
+      { m: 'Jun', full: 'June 2026',      earn: 45400, spend: 24900, save: 20500 },
+      { m: 'Jul', full: 'July 2026',      earn: 43000, spend: 26800, save: 16200 },
+      { m: 'Aug', full: 'August 2026',    earn: 44500, spend: 25100, save: 19400 },
+      { m: 'Sep', full: 'September 2026', earn: 44700, spend: 29900, save: 14800 },
+      { m: 'Oct', full: 'October 2026',   earn: 46800, spend: 24300, save: 22500 },
+      { m: 'Nov', full: 'November 2026',  earn: 51300, spend: 27200, save: 24100 },
+      { m: 'Dec', full: 'December 2026',  earn: 55300, spend: 28400, save: 26900 }
+    ];
+
+    let activeRange = '6M';
+    let visibleLines = { earnings: true, spendings: true, savings: true };
+    let lineHoverIdx = null;
+
+    function getSeries() {
+      return activeRange === '6M' ? SERIES_1Y.slice(-6) : SERIES_1Y;
+    }
+
+    function renderMoneyStatementChart(animate = false) {
+      const data = getSeries();
+      const svg = document.getElementById('cashflowLineSvg');
+      const W = 920, H = 255, padL = 52, padR = 20, padT = 14, padB = 32;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxV = 65000;
+
+      const slotW = plotW / data.length;
+      const cxOf = (i) => padL + i * slotW + slotW / 2;
+      const yOf = (v) => padT + (1 - v / maxV) * plotH;
+      const baseY = H - padB;
+
+      let out = '';
+
+      [0, 20000, 40000, 60000].forEach((lvl) => {
+        const yy = yOf(lvl).toFixed(1);
+        out += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="2 3"/>`;
+        out += `<text x="2" y="${Number(yy) + 4}" fill="#6E6E77" font-size="12">${fmtAxis(lvl)}</text>`;
+      });
+
+      const activeSeries = [
+        { flag: 'earnings',  key: 'earn',  color: '#F4F4F6' },
+        { flag: 'spendings', key: 'spend', color: '#FB7185' },
+        { flag: 'savings',   key: 'save',  color: '#34D399' }
+      ].filter((s) => visibleLines[s.flag]);
+
+      const bw = data.length <= 6 ? 22 : 12;
+      const gap = data.length <= 6 ? 5 : 3;
+      const groupW = activeSeries.length * bw + Math.max(0, activeSeries.length - 1) * gap;
+
+      data.forEach((d, i) => {
+        const cx = cxOf(i);
+        const startX = cx - groupW / 2;
+
+        if (lineHoverIdx === i) {
+          out += `<rect x="${(cx - slotW / 2 + 4).toFixed(1)}" y="${padT - 2}" width="${(slotW - 8).toFixed(1)}" height="${(plotH + 4).toFixed(1)}" rx="8" fill="#FFFFFF" fill-opacity="0.035"/>`;
+        }
+
+        activeSeries.forEach((s, sIdx) => {
+          const val = d[s.key];
+          const by = yOf(val);
+          const bh = Math.max(2, baseY - by);
+          const bx = startX + sIdx * (bw + gap);
+          const cls = animate ? 'class="vbar-rise"' : '';
+          const dly = animate ? `style="animation-delay:${120 + i * 45 + sIdx * 25}ms"` : '';
+          out += `<rect ${cls} ${dly} x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="3.5" fill="${s.color}"/>`;
+        });
+
+        if (lineHoverIdx !== i) {
+          out += `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#7D808A" font-size="12">${d.m}</text>`;
+        }
+      });
+
+      const tip = document.getElementById('lineTooltip');
+      if (lineHoverIdx !== null && data[lineHoverIdx]) {
+        const d = data[lineHoverIdx];
+        const hx = cxOf(lineHoverIdx);
+
+        const pillW = 54, pillH = 20;
+        const pillX = Math.max(padL, Math.min(W - padR - pillW, hx - pillW / 2));
+        out += `<rect x="${pillX.toFixed(1)}" y="${H - 24}" width="${pillW}" height="${pillH}" rx="10" fill="#F4F4F5"/>`;
+        out += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#09090B" font-size="12" font-weight="600">${d.m}</text>`;
+
+        tip.classList.remove('hidden');
+        const pct = (hx / W) * 100;
+        tip.style.left = pct > 70 ? `${pct - 24}%` : `${Math.max(7, pct + 2)}%`;
+        document.getElementById('ltMonth').textContent = d.full;
+        document.getElementById('ltEarn').textContent = fmtMoney(d.earn);
+        document.getElementById('ltSpend').textContent = fmtMoney(d.spend);
+        document.getElementById('ltSave').textContent = fmtMoney(d.save);
+      } else {
+        tip.classList.add('hidden');
+      }
+
+      data.forEach((_, i) => {
+        const rx = padL + i * slotW;
+        out += `<rect data-lidx="${i}" x="${rx.toFixed(1)}" y="0" width="${slotW.toFixed(1)}" height="${H}" fill="transparent" class="cursor-pointer"/>`;
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll('rect[data-lidx]').forEach((r) => {
+        r.onmouseenter = () => {
+          lineHoverIdx = Number(r.getAttribute('data-lidx'));
+          renderMoneyStatementChart(false);
+        };
+        r.onclick = () => {
+          const idx = Number(r.getAttribute('data-lidx'));
+          if (data[idx]) {
+            activeMonthData = data[idx];
+            openOverlay('month');
+          }
+        };
+      });
+      svg.onmouseleave = () => {
+        lineHoverIdx = null;
+        renderMoneyStatementChart(false);
+      };
+    }
+
+    document.querySelectorAll('#seriesToggles button').forEach((btn) => {
+      btn.onclick = () => {
+        const key = btn.getAttribute('data-series');
+        visibleLines[key] = !visibleLines[key];
+        if (!visibleLines.earnings && !visibleLines.spendings && !visibleLines.savings) {
+          visibleLines[key] = true;
+        }
+        btn.style.opacity = visibleLines[key] ? '1' : '0.4';
+        renderMoneyStatementChart(false);
+      };
+    });
+
+    document.querySelectorAll('#chartRanges button').forEach((btn) => {
+      btn.onclick = () => {
+        activeRange = btn.getAttribute('data-range');
+        document.querySelectorAll('#chartRanges button').forEach((b) => {
+          b.className = b.getAttribute('data-range') === activeRange
+            ? 'px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer'
+            : 'px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer';
+        });
+        lineHoverIdx = null;
+        renderMoneyStatementChart(true);
+      };
+    });
+
+    // 5. TARSI DATA MODELS
+    const MONTHLY_GOALS = [
+      { label: 'Savings',   cur: 26900, target: 35000, pct: 77 },
+      { label: 'Earnings',  cur: 55300, target: 65000, pct: 85 },
+      { label: 'Spendings', cur: 28400, target: 36500, pct: 78 }
+    ];
+
+    const TARSI_GOALS = [
+      { name: 'Emergency Buffer',     cur: 142500, target: 275000, eta: '~4.9 mos at pace' },
+      { name: 'Trading Capital Fund', cur: 45000,  target: 60000,  eta: '~0.6 mos at pace' },
+      { name: 'Workstation Upgrade',  cur: 32000,  target: 40000,  eta: '~0.4 mos at pace' }
+    ];
+
+    const ACCOUNTS = [
+      {
+        name: 'BPI Savings',
+        issuer: 'BANK OF THE PHILIPPINE ISLANDS',
+        group: 'Debit · Savings',
+        digits: '•••• •••• •••• 4829',
+        holder: 'JAMES',
+        network: 'mastercard',
+        bal: 84000,
+        note: 'Primary settlement & savings',
+        bg: 'linear-gradient(135deg, #2D0B12 0%, #17080B 55%, #0D0B10 100%)',
+        border: '#4C1924'
+      },
+      {
+        name: 'SeaBank High-Yield',
+        issuer: 'SEABANK PHILIPPINES · 4.0% P.A.',
+        group: 'Digital Bank',
+        digits: '•••• •••• •••• 7104',
+        holder: 'JAMES',
+        network: 'visa',
+        bal: 32000,
+        note: 'Daily interest reserve',
+        bg: 'linear-gradient(135deg, #2C1609 0%, #160D08 55%, #0D0C10 100%)',
+        border: '#4D2A13'
+      },
+      {
+        name: 'GCash Wallet',
+        issuer: 'GCASH · E-WALLET CARD',
+        group: 'E-Wallet',
+        digits: '•••• •••• •••• 9351',
+        holder: 'JAMES',
+        network: 'visa',
+        bal: 18500,
+        note: 'Daily transfers & QR spend',
+        bg: 'linear-gradient(135deg, #0B1B36 0%, #091120 55%, #0B0C11 100%)',
+        border: '#1A3461'
+      },
+      {
+        name: 'Cash On Hand',
+        issuer: 'TARSI PHYSICAL VAULT',
+        group: 'Liquid Cash',
+        digits: 'CASH · PHP WALLET',
+        holder: 'JAMES',
+        network: 'cash',
+        bal: 8000,
+        note: 'Physical wallet & bills',
+        bg: 'linear-gradient(135deg, #1E1F26 0%, #121217 55%, #0B0B0E 100%)',
+        border: '#32333F'
+      }
+    ];
+
+    const MONTHLY_INCOMES = [
+      { source: 'Alpha / Client Settlement', date: 'Dec 18 · 8:30 PM', acct: 'BPI Savings',        tag: 'Payout / Settlement', amt: 28500 },
+      { source: 'Freelance Retainer',        date: 'Dec 12 · 9:00 AM', acct: 'SeaBank High-Yield', tag: 'Monthly Retainer',    amt: 25600 },
+      { source: 'SeaBank High-Yield Interest',date: 'Dec 01 · 8:05 AM', acct: 'SeaBank High-Yield', tag: 'Passive Yield',      amt: 1200 }
+    ];
+
+    const CATEGORY_BUDGETS = [
+      { name: 'Food & Dining',     spent: 9656, budget: 10000, txCount: 14 },
+      { name: 'Bills & Utilities', spent: 7952, budget: 9000,  txCount: 3 },
+      { name: 'Transport',         spent: 5112, budget: 6500,  txCount: 11 },
+      { name: 'Subscriptions',     spent: 3408, budget: 3500,  txCount: 4 },
+      { name: 'Personal & Health', spent: 2272, budget: 7500,  txCount: 3 }
+    ];
+
+    const DEBTS = [
+      { name: 'Mac / Monitor 0% Installment', lender: 'BPI 0% Installment Plan (4 of 6 mos)', paid: 24000, total: 36000, monthly: 6000, due: 'Due Dec 25' },
+      { name: 'Personal Credit Payable',      lender: 'Short-Term Equipment Split',           paid: 7500,  total: 14000, monthly: 3250, due: 'Due Dec 30' }
+    ];
+
+    const TRANSACTIONS = [
+      { time: 'Today · 4:15 PM',   title: 'GrabRide to BGC',             cat: 'Transport',         acct: 'GCash Wallet',       type: 'expense', amt: -320 },
+      { time: 'Today · 1:10 PM',   title: 'Lunch & Cold Brew',           cat: 'Food & Dining',     acct: 'Cash On Hand',       type: 'expense', amt: -485 },
+      { time: 'Dec 18 · 8:30 PM',  title: 'Alpha / Client Settlement',   cat: 'Incomes',           acct: 'BPI Savings',        type: 'income',  amt: 28500 },
+      { time: 'Dec 17 · 3:40 PM',  title: 'Installment Payment (4/6)',   cat: 'Debts',             acct: 'BPI Savings',        type: 'debt',    amt: -6000 },
+      { time: 'Dec 16 · 11:20 AM', title: 'Fiber Internet & Power',      cat: 'Bills & Utilities', acct: 'SeaBank High-Yield', type: 'expense', amt: -4250 },
+      { time: 'Dec 15 · 6:05 PM',  title: 'TradingView + Cloud Tools',   cat: 'Subscriptions',     acct: 'GCash Wallet',       type: 'expense', amt: -1890 },
+      { time: 'Dec 12 · 9:00 AM',  title: 'Freelance Retainer',          cat: 'Incomes',           acct: 'SeaBank High-Yield', type: 'income',  amt: 25600 },
+      { time: 'Dec 01 · 8:05 AM',  title: 'SeaBank High-Yield Interest', cat: 'Incomes',           acct: 'SeaBank High-Yield', type: 'income',  amt: 1200 }
+    ];
+
+    let selectedCat = null;
+    let ledgerFilter = 'all';
+
+    // 6. TARSI GOALS & LEDGER RENDERERS
+
+    function renderTarsiGoals(animate = false) {
+      const wrap = document.getElementById('tarsiGoalsList');
+      const cls = animate ? 'bar-grow' : '';
+      wrap.innerHTML = TARSI_GOALS.map((g) => {
+        const pct = Math.round((g.cur / g.target) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-[#EDEDEF]">${g.name}</span>
+              <div class="flex items-center gap-2 num">
+                <span class="text-[#7D808A]">${g.eta}</span>
+                <span class="font-semibold text-[#FAFAFA]">${isPrivate ? pct + '%' : `${fmtMoney(g.cur)} / ${fmtMoney(g.target)}`}</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#181820] overflow-hidden">
+              <div class="h-full rounded-full bg-[#F4F4F6] ${cls}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateActiveCatPill() {
+      const pill = document.getElementById('activeCatPill');
+      if (selectedCat) {
+        document.getElementById('activeCatName').textContent = `Category: ${selectedCat}`;
+        pill.classList.remove('hidden');
+        pill.classList.add('inline-flex');
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('inline-flex');
+      }
+    }
+
+    document.getElementById('activeCatPill').onclick = () => {
+      selectedCat = null;
+      updateActiveCatPill();
+      renderLedger();
+    };
+
+    function renderLedger() {
+      const q = document.getElementById('ledgerSearch').value.trim().toLowerCase();
+      const rows = TRANSACTIONS.filter((t) => {
+        if (ledgerFilter !== 'all' && t.type !== ledgerFilter) return false;
+        if (selectedCat && t.cat !== selectedCat) return false;
+        if (q && !t.title.toLowerCase().includes(q) && !t.cat.toLowerCase().includes(q) && !t.acct.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const el = document.getElementById('ledgerRows');
+      if (!rows.length) {
+        el.innerHTML = `<div class="py-6 text-center text-xs text-[#6E6E77]">No matching transactions found.</div>`;
+        return;
+      }
+
+      el.innerHTML = rows.map((t) => {
+        const amtCol = t.type === 'income' ? 'text-emerald-400' : t.type === 'debt' ? 'text-rose-400' : 'text-[#FAFAFA]';
+        return `
+          <div class="py-2.5 px-2 flex items-center justify-between gap-3 text-xs hover:bg-white/[0.025] rounded-xl transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-[#6E6E77] num w-[118px] shrink-0">${t.time}</span>
+              <span class="font-medium text-[#FAFAFA] truncate">${t.title}</span>
+              <span class="hidden sm:inline px-2 py-0.5 rounded-md bg-white/[0.05] text-[#A1A1AA] shrink-0">${t.cat}</span>
+              <span class="hidden md:inline text-[#6E6E77] shrink-0">${t.acct}</span>
+            </div>
+            <span class="font-semibold num ${amtCol} shrink-0">${fmtMoney(t.amt, true)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('ledgerSearch').oninput = renderLedger;
+    document.querySelectorAll('#ledgerTabs button').forEach((btn) => {
+      btn.onclick = () => {
+        ledgerFilter = btn.getAttribute('data-ltype');
+        document.querySelectorAll('#ledgerTabs button').forEach((b) => {
+          b.className = b.getAttribute('data-ltype') === ledgerFilter
+            ? 'px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer'
+            : 'px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer';
+        });
+        renderLedger();
+      };
+    });
+
+    // 7. INTERACTIVE OVERLAY MODAL (Physical Credit Cards · Incomes · Category Budgets · Debts)
+    function chipAndContactlessSvg(isCash = false) {
+      if (isCash) {
+        return `
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-7 rounded-md border border-white/20 bg-white/[0.08] flex items-center justify-center text-xs font-bold text-[#E4E4E7]">₱</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="flex items-center gap-2.5">
+          <!-- Metallic EMV Chip -->
+          <svg class="w-9 h-7 shrink-0" viewBox="0 0 38 28" fill="none">
+            <rect x="0.75" y="0.75" width="36.5" height="26.5" rx="4.5" fill="url(#chipGrad)" stroke="#D4B97A" stroke-opacity="0.65" stroke-width="1.1"/>
+            <path d="M12.5 1.2V26.8M25.5 1.2V26.8M1.2 10H12.5M25.5 10H36.8M1.2 18H12.5M25.5 18H36.8" stroke="#7A6231" stroke-opacity="0.55" stroke-width="0.9"/>
+            <rect x="14.5" y="7.5" width="9" height="13" rx="2" stroke="#7A6231" stroke-opacity="0.55" stroke-width="0.9"/>
+            <defs>
+              <linearGradient id="chipGrad" x1="0" y1="0" x2="38" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E7D39F"/>
+                <stop offset="50%" stop-color="#C3A666"/>
+                <stop offset="100%" stop-color="#E6CF97"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <!-- Contactless NFC Waves -->
+          <svg class="w-4 h-4 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M8.5 15.5a5 5 0 0 0 0-7"/>
+            <path d="M12 18a8.5 8.5 0 0 0 0-12"/>
+            <path d="M15.5 20.5a12 12 0 0 0 0-17"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function cardNetworkMark(kind) {
+      if (kind === 'mastercard') {
+        return `
+          <div class="flex items-center">
+            <span class="w-5 h-5 rounded-full bg-[#EB001B]/85 inline-block"></span>
+            <span class="w-5 h-5 rounded-full bg-[#F79E1B]/85 -ml-2 inline-block"></span>
+          </div>
+        `;
+      }
+      if (kind === 'visa') {
+        return `<span class="text-xs font-bold tracking-wider italic text-white/85">VISA</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded bg-white/10 text-xs font-semibold text-white/80">CASH</span>`;
+    }
+
+    function renderOverlayContent(kind) {
+      const ovTag = document.getElementById('ovTag');
+      const ovRight = document.getElementById('ovHeadlineRight');
+      const ovTitle = document.getElementById('ovTitle');
+      const ovSub = document.getElementById('ovSubtitle');
+      const ovBody = document.getElementById('ovBody');
+      const ovFooter = document.getElementById('ovFooterNote');
+      const modalCard = document.getElementById('wealthOverlayCard');
+
+      if (kind === 'accounts') {
+        modalCard.style.maxWidth = '740px';
+        const total = ACCOUNTS.reduce((s, a) => s + a.bal, 0);
+        ovTag.textContent = 'TARSI ACCOUNTS';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${fmtMoney(total)} Total Liquid`;
+        ovTitle.textContent = 'Synced Accounts & Cards';
+        ovSub.textContent = '4 active Tarsi accounts · Balances auto-synced from iPhone';
+        ovFooter.textContent = `Combined liquid balance across 4 accounts: ${fmtMoney(total)}`;
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${ACCOUNTS.map((a) => {
+              const share = Math.round((a.bal / total) * 100);
+              return `
+                <div class="physical-card rounded-2xl p-4 min-h-[186px] flex flex-col justify-between" style="background:${a.bg}; border:1px solid ${a.border};">
+                  <div class="flex items-start justify-between gap-2 relative z-10">
+                    <div>
+                      <div class="text-xs font-semibold tracking-wider text-white/60">${a.issuer}</div>
+                      <div class="text-sm font-bold text-[#FAFAFA] mt-0.5">${a.name}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-black/35 border border-white/10 text-xs text-white/80 shrink-0">${a.group}</span>
+                  </div>
+
+                  <div class="my-2.5 flex items-center justify-between relative z-10">
+                    ${chipAndContactlessSvg(a.network === 'cash')}
+                    <div class="text-right">
+                      <div class="text-xs text-white/55">Available Balance</div>
+                      <div class="text-xl font-bold text-[#FAFAFA] num tracking-tight">${fmtMoney(a.bal)}</div>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 border-t border-white/10 flex items-end justify-between gap-2 relative z-10">
+                    <div>
+                      <div class="text-xs tracking-widest text-white/75 num">${a.digits}</div>
+                      <div class="text-xs text-white/50 mt-0.5">${a.holder} · ${isPrivate ? share + '% share' : a.note}</div>
+                    </div>
+                    ${cardNetworkMark(a.network)}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (kind === 'incomes') {
+        modalCard.style.maxWidth = '600px';
+        const totalInc = MONTHLY_INCOMES.reduce((s, x) => s + x.amt, 0);
+        ovTag.textContent = 'DECEMBER INFLOWS';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${fmtMoney(totalInc, true)} this month`;
+        ovTitle.textContent = 'Monthly Incomes Breakdown';
+        ovSub.textContent = 'All synced Tarsi income entries for December 2026';
+        ovFooter.textContent = `3 synced inflows · +85% of ${fmtMoney(65000)} monthly earnings target`;
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Total Incomes</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(totalInc)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Monthly Goal</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(65000)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Net Saved</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(26900)}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${MONTHLY_INCOMES.map((inc, idx) => {
+              const pct = Math.round((inc.amt / totalInc) * 100);
+              return `
+                <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-sm font-semibold text-[#FAFAFA]">${inc.source}</div>
+                      <div class="text-xs text-[#7D808A] mt-0.5 num">${inc.date} · Deposited to <span class="text-[#D4D4D8]">${inc.acct}</span></div>
+                    </div>
+                    <div class="text-right shrink-0 num">
+                      <div class="text-sm font-bold text-emerald-400">${fmtMoney(inc.amt, true)}</div>
+                      <div class="text-xs text-[#7D808A]">${pct}% of inflows</div>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-[#191922] overflow-hidden">
+                    <div class="h-full rounded-full bg-emerald-400 bar-grow" style="width:${pct}%; animation-delay:${idx * 55}ms"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (kind === 'budgets') {
+        modalCard.style.maxWidth = '620px';
+        const totalSpent = CATEGORY_BUDGETS.reduce((s, c) => s + c.spent, 0);
+        const totalCap = CATEGORY_BUDGETS.reduce((s, c) => s + c.budget, 0);
+        const left = totalCap - totalSpent;
+        ovTag.textContent = 'TARSI CATEGORY BUDGETS';
+        ovRight.className = 'text-xs font-semibold text-[#FAFAFA] num';
+        ovRight.textContent = `${Math.round((totalSpent / totalCap) * 100)}% utilized`;
+        ovTitle.textContent = 'Category Budgets Breakdown';
+        ovSub.textContent = 'Click any category row below to filter the Tarsi Ledger';
+        ovFooter.textContent = `${fmtMoney(left)} remaining across ${CATEGORY_BUDGETS.length} monthly category caps`;
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Total Spent</div>
+              <div class="text-base font-bold text-rose-400 mt-0.5">${fmtMoney(totalSpent)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Monthly Cap</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(totalCap)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Remaining Room</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(left)}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            ${CATEGORY_BUDGETS.map((c, idx) => {
+              const pct = Math.round((c.spent / c.budget) * 100);
+              const rem = c.budget - c.spent;
+              const barCol = pct >= 95 ? '#FB7185' : pct >= 85 ? '#FBBF24' : '#F4F4F6';
+              const badgeCol = pct >= 95 ? 'text-rose-400' : pct >= 85 ? 'text-amber-300' : 'text-[#FAFAFA]';
+              return `
+                <button data-pick-cat="${c.name}" type="button" class="w-full text-left p-3.5 rounded-xl bg-[#111117] hover:bg-[#16161F] border border-[#1C1C26] hover:border-[#2C2C3A] transition-colors cursor-pointer space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-semibold text-[#FAFAFA]">${c.name}</span>
+                      <span class="text-[#6E6E77] num">${c.txCount} txns</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 num">
+                      <span class="text-[#A1A1AA]">${isPrivate ? '' : `${fmtMoney(c.spent)} / ${fmtMoney(c.budget)}`}</span>
+                      <span class="font-bold ${badgeCol}">${pct}%</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[#191922] overflow-hidden">
+                    <div class="h-full rounded-full bar-grow" style="width:${Math.min(100, pct)}%; background:${barCol}; animation-delay:${idx * 45}ms"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-[#6E6E77] num">
+                    <span>${fmtMoney(rem)} left in budget</span>
+                    <span class="text-[#8A8A93]">Filter ledger →</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        ovBody.querySelectorAll('button[data-pick-cat]').forEach((b) => {
+          b.onclick = () => {
+            selectedCat = b.getAttribute('data-pick-cat');
+            updateActiveCatPill();
+            renderLedger();
+            closeOverlay();
+          };
+        });
+      } else if (kind === 'debts') {
+        modalCard.style.maxWidth = '600px';
+        const totalDebt = DEBTS.reduce((s, d) => s + d.total, 0);
+        const totalPaid = DEBTS.reduce((s, d) => s + d.paid, 0);
+        const totalRem = totalDebt - totalPaid;
+        const paidPct = Math.round((totalPaid / totalDebt) * 100);
+
+        ovTag.textContent = 'TARSI DEBTS & INSTALLMENTS';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${paidPct}% cleared`;
+        ovTitle.textContent = 'Remaining Debts Breakdown';
+        ovSub.textContent = 'Active installment plans & payables tracked in Tarsi';
+        ovFooter.textContent = `Next scheduled installment due Dec 25 · ${fmtMoney(totalRem)} total remaining`;
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Remaining</div>
+              <div class="text-base font-bold text-rose-400 mt-0.5">${fmtMoney(totalRem)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Already Paid</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(totalPaid)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Original Principal</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(totalDebt)}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${DEBTS.map((d, idx) => {
+              const rem = d.total - d.paid;
+              const pct = Math.round((d.paid / d.total) * 100);
+              return `
+                <div class="p-4 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-sm font-semibold text-[#FAFAFA]">${d.name}</div>
+                      <div class="text-xs text-[#7D808A] mt-0.5">${d.lender}</div>
+                    </div>
+                    <div class="text-right shrink-0 num">
+                      <div class="text-sm font-bold text-rose-400">${fmtMoney(rem)} left</div>
+                      <div class="text-xs text-[#A1A1AA]">${d.due}</div>
+                    </div>
+                  </div>
+
+                  <div class="w-full h-2 rounded-full bg-[#191922] overflow-hidden">
+                    <div class="h-full rounded-full bg-[#F4F4F6] bar-grow" style="width:${pct}%; animation-delay:${idx * 60}ms"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs text-[#7D808A] num">
+                    <span>${pct}% paid (${fmtMoney(d.paid)} of ${fmtMoney(d.total)})</span>
+                    <span>Monthly payment: <strong class="text-[#D4D4D8]">${fmtMoney(d.monthly)}</strong></span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (kind === 'month' && activeMonthData) {
+        modalCard.style.maxWidth = '620px';
+        const d = activeMonthData;
+        const saveRate = Math.round((d.save / d.earn) * 100);
+        ovTag.textContent = 'MONEY STATEMENT';
+        ovRight.className = 'text-xs font-semibold text-emerald-400 num';
+        ovRight.textContent = `${saveRate}% savings rate`;
+        ovTitle.textContent = `${d.full} Breakdown`;
+        ovSub.textContent = 'Monthly earnings, spendings & net savings summary from Tarsi';
+        ovFooter.textContent = `Net saved in ${d.m}: ${fmtMoney(d.save)} (${saveRate}% of ${fmtMoney(d.earn)})`;
+
+        const spendRatio = d.spend / 28400;
+        const earnRatio = d.earn / 55300;
+        const monthCats = [
+          { name: 'Food & Dining',     amt: Math.round(9656 * spendRatio) },
+          { name: 'Bills & Utilities', amt: Math.round(7952 * spendRatio) },
+          { name: 'Transport',         amt: Math.round(5112 * spendRatio) },
+          { name: 'Subscriptions',     amt: Math.round(3408 * spendRatio) },
+          { name: 'Personal & Health', amt: Math.round(2272 * spendRatio) }
+        ];
+        const monthIncomes = [
+          { name: 'Alpha / Client Settlement', amt: Math.round(28500 * earnRatio) },
+          { name: 'Freelance Retainer',        amt: Math.round(25600 * earnRatio) },
+          { name: 'High-Yield Interest',       amt: Math.max(800, d.earn - Math.round(28500 * earnRatio) - Math.round(25600 * earnRatio)) }
+        ];
+
+        ovBody.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5 text-xs num">
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Earnings</div>
+              <div class="text-base font-bold text-[#FAFAFA] mt-0.5">${fmtMoney(d.earn)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Spendings</div>
+              <div class="text-base font-bold text-rose-400 mt-0.5">${fmtMoney(d.spend)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Savings</div>
+              <div class="text-base font-bold text-emerald-400 mt-0.5">${fmtMoney(d.save)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Top Inflows (${d.m})</div>
+              ${monthIncomes.map((inc) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${inc.name}</span>
+                  <span class="font-semibold text-emerald-400 num shrink-0">${fmtMoney(inc.amt, true)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#111117] border border-[#1C1C26] space-y-2.5">
+              <div class="text-xs font-semibold text-[#A1A1AA] pb-1.5 border-b border-white/[0.06]">Spending Breakdown (${d.m})</div>
+              ${monthCats.map((c) => `
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <span class="text-[#E4E4E7] truncate">${c.name}</span>
+                  <span class="font-semibold text-[#FAFAFA] num shrink-0">${fmtMoney(c.amt)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openOverlay(kind) {
+      activeOverlay = kind;
+      const wrap = document.getElementById('wealthOverlayWrap');
+      const card = document.getElementById('wealthOverlayCard');
+      renderOverlayContent(kind);
+      wrap.classList.remove('hidden');
+      card.classList.remove('square-pop');
+      void card.offsetWidth;
+      card.classList.add('square-pop');
+    }
+
+    function closeOverlay() {
+      activeOverlay = null;
+      document.getElementById('wealthOverlayWrap').classList.add('hidden');
+    }
+
+    document.querySelectorAll('button[data-overlay]').forEach((btn) => {
+      btn.onclick = () => openOverlay(btn.getAttribute('data-overlay'));
+    });
+    document.getElementById('closeOverlayBtn').onclick = closeOverlay;
+    document.getElementById('doneOverlayBtn').onclick = closeOverlay;
+    document.getElementById('wealthOverlayWrap').onclick = (e) => {
+      if (e.target.id === 'wealthOverlayWrap') closeOverlay();
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeOverlay) closeOverlay();
+    });
+
+    // 8. REFRESH ALL VALUES ON CURRENCY OR PRIVACY TOGGLE
+    function refreshAllValues(animate = false) {
+      document.getElementById('hdrEarn').textContent = fmtMoney(55300);
+      document.getElementById('hdrSpend').textContent = fmtMoney(28400);
+      document.getElementById('hdrSave').textContent = fmtMoney(26900);
+      document.getElementById('kpiAccounts').textContent = fmtMoney(142500);
+      document.getElementById('kpiIncomes').textContent = fmtMoney(55300);
+      document.getElementById('kpiBudgets').textContent = fmtMoney(28400);
+      document.getElementById('kpiBudgetsSub').textContent = isPrivate ? '78% of monthly cap' : `of ${fmtMoney(36500)} cap`;
+      document.getElementById('kpiDebts').textContent = fmtMoney(18500);
+      document.getElementById('kpiDebtsSub').textContent = isPrivate ? '2 active plans' : `of ${fmtMoney(50000)} · 2 active`;
+      document.getElementById('goalsPaceBadge').textContent = isPrivate ? '48.6% savings rate' : `Avg savings pace: ${fmtMoney(24500)} / mo`;
+
+      renderMoneyStatementChart(animate);
+      renderTarsiGoals(animate);
+      renderLedger();
+      if (activeOverlay) renderOverlayContent(activeOverlay);
+    }
+
+    document.querySelectorAll('#ccyToggle button').forEach((btn) => {
+      btn.onclick = () => {
+        ccy = btn.getAttribute('data-ccy');
+        document.querySelectorAll('#ccyToggle button').forEach((b) => {
+          b.className = b.getAttribute('data-ccy') === ccy
+            ? 'px-2.5 py-1 rounded-md bg-[#F4F4F6] text-[#050506] cursor-pointer'
+            : 'px-2.5 py-1 rounded-md text-[#8A8A93] hover:text-white cursor-pointer';
+        });
+        refreshAllValues(false);
+      };
+    });
+
+    document.getElementById('privacyBtn').onclick = (e) => {
+      isPrivate = !isPrivate;
+      e.currentTarget.style.color = isPrivate ? '#FAFAFA' : '#A1A1AA';
+      e.currentTarget.style.borderColor = isPrivate ? '#52525B' : '#1C1C24';
+      refreshAllValues(false);
+    };
+
+    function playScreen4Intro() {
+      document.querySelectorAll('.float-card').forEach((c) => {
+        c.style.animation = 'none';
+        void c.offsetWidth;
+        c.style.animation = '';
+      });
+      lineHoverIdx = null;
+      refreshAllValues(true);
+      runHeaderTypewriter();
+      runFastTyping();
+    }
+
+    document.getElementById('replayIntroBtn').onclick = playScreen4Intro;
+    document.getElementById('syncBtn').onclick = playScreen4Intro;
+
+    playScreen4Intro();
+  </script>
+</body>
+</html>

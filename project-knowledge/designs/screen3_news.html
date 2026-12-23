@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Maxxing — Screen 3 Forex Factory News</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="../../assets/countries.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      letter-spacing: -0.011em;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    @keyframes floatUpSmooth {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .float-card {
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatUpSmooth 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes barSweepX {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .timeline-sweep {
+      transform-origin: left center;
+      animation: barSweepX 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+    }
+
+    @keyframes squarePop {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    .square-pop {
+      animation: squarePop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pitch-card {
+      background: #0B0B0D;
+      border: 1px solid #18181D;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #202028;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#050506] text-[#F4F4F6] antialiased selection:bg-white/15 m-0 p-0">
+  <div class="min-h-screen sm:h-screen sm:overflow-hidden flex flex-col sm:flex-row relative">
+
+    <!-- LEFT SIDEBAR NAVIGATION (9 Tabs) -->
+    <aside id="sidebar" class="w-full sm:w-[198px] sm:h-screen shrink-0 bg-[#08080A] border-b sm:border-b-0 sm:border-r border-[#16161B] flex flex-col justify-between transition-all duration-200 z-20">
+      <div>
+        <div class="h-14 px-3.5 flex items-center justify-between border-b border-[#16161B]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="float-card w-6 h-6 rounded-md bg-[#F4F4F6] text-[#050506] font-bold text-xs flex items-center justify-center shrink-0" style="animation-delay: 20ms;">
+              LM
+            </div>
+            <div class="nav-label truncate">
+              <div data-fast-type class="text-xs font-semibold text-[#F4F4F6] leading-none">Life Maxxing</div>
+              <div data-fast-type class="text-xs text-[#6E6E77] leading-none mt-1">macOS · Local</div>
+            </div>
+          </div>
+          <button id="collapseBtn" type="button" title="Collapse Sidebar" class="hidden sm:flex w-5 h-5 rounded items-center justify-center text-[#6E6E77] hover:text-[#F4F4F6] hover:bg-white/5 text-xs cursor-pointer">
+            «
+          </button>
+        </div>
+
+        <nav class="p-2 flex sm:flex-col gap-0.5 overflow-x-auto">
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 30ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Overview</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 55ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span data-fast-type class="nav-label truncate">Trading Desk</span>
+          </button>
+
+          <!-- 3. News (ACTIVE) -->
+          <button type="button" class="float-card nav-item relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#131318] text-[#F4F4F6] text-xs font-medium shrink-0 cursor-pointer border border-[#22222A]" style="animation-delay: 80ms;">
+            <span class="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#F4F4F6]"></span>
+            <svg class="w-4 h-4 shrink-0 text-[#F4F4F6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/></svg>
+            <span data-fast-type class="nav-label truncate">News</span>
+            <span data-fast-type class="nav-label ml-auto px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 num text-xs font-medium">7m</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 105ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-fast-type class="nav-label truncate">Wealth & Tarsi</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 130ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-fast-type class="nav-label truncate">Habits & Upwell</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 155ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-fast-type class="nav-label truncate">Journal & Psychology</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 180ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-fast-type class="nav-label truncate">GitHub Projects</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 205ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-fast-type class="nav-label truncate">Analytics</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 230ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><polyline points="8.5 12.5 7 22 12 19 17 22 15.5 12.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Certificates</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden sm:flex flex-col gap-2 p-2.5 border-t border-[#16161B]">
+        <div class="float-card nav-label px-2.5 py-2 rounded-lg bg-[#0D0D11] border border-[#18181F]" style="animation-delay: 260ms;">
+          <div class="flex items-center justify-between text-xs">
+            <span data-fast-type class="text-[#7D808A]">Forex Factory</span>
+            <span data-fast-type class="text-emerald-400 font-medium">Synced ●</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-xs text-[#6E6E77]">
+            <span data-fast-type>30m &amp; 5m Alerts</span>
+            <span data-fast-type>Active</span>
+          </div>
+        </div>
+
+        <div class="float-card flex items-center gap-1" style="animation-delay: 280ms;">
+          <button id="refreshFeedsBtn" type="button" class="flex-1 py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs font-medium text-[#D4D4D8] cursor-pointer transition-colors">
+            <span data-fast-type>↻ Sync FF</span>
+          </button>
+          <button id="quietBtn" type="button" title="Toggle Alert Sound" class="py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            🔔
+          </button>
+          <button type="button" title="Settings" class="py-1.5 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            ⚙
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN SCROLLABLE FOREX FACTORY STAGE -->
+    <main class="flex-1 min-w-0 sm:h-screen sm:overflow-y-auto thin-scroll">
+      <div class="max-w-[1260px] mx-auto px-5 py-4 space-y-4 pb-12">
+
+        <!-- 1. HEADER -->
+        <header class="flex flex-wrap items-start justify-between gap-3 pb-2.5 border-b border-[#14141A]">
+          <div>
+            <button id="replayIntroBtn" type="button" title="Click to replay screen intro" class="flex items-center gap-1.5 text-left cursor-pointer">
+              <span id="typewriterText" class="text-xl md:text-[23px] font-bold tracking-tight text-[#FAFAFA]"></span>
+              <span id="headerCursor" class="inline-block w-[3px] h-5 bg-[#FAFAFA] cursor-blink shrink-0"></span>
+            </button>
+            <div data-fast-type class="text-xs text-[#8A8A93] mt-0.5">Friday, December 18 · Forex Factory Economic Releases</div>
+          </div>
+
+          <div class="float-card flex items-center gap-3 pt-1 text-xs" style="animation-delay: 90ms;">
+            <span class="text-[#A1A1AA] num font-medium">10:53 PM PHT</span>
+            <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-fast-type>Forex Factory Live</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- 2. UNIFIED HERO SQUARE CARD: [Next Release | Globe | Upcoming] + [Market Sessions Below in Same Card] -->
+        <section class="float-card pitch-card rounded-2xl overflow-hidden" style="animation-delay: 80ms;">
+          <!-- Top Row: Next Release | Spinning 3D Dotted Globe | Upcoming -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left: Next Release (Counters removed) -->
+            <div class="lg:col-span-3 p-5 border-b lg:border-b-0 lg:border-r border-[#18181F] flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div data-fast-type class="text-xs font-semibold uppercase tracking-wider text-[#6E6E77]">Next Release</div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-[#EDEDEF]">🇺🇸 USD</span>
+                  <button data-open-ev="uom" type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-medium cursor-pointer hover:bg-rose-500/25 transition-colors">
+                    <span class="folder-slot" data-folder="high"></span>
+                    <span data-fast-type>Red Folder</span>
+                  </button>
+                </div>
+                <div>
+                  <div data-fast-type class="text-lg font-semibold text-[#FAFAFA] leading-snug">Revised UoM Consumer Sentiment</div>
+                  <div class="flex items-baseline gap-2 mt-1.5 num">
+                    <span data-fast-type class="text-2xl font-bold text-[#FAFAFA]">11:00 PM</span>
+                    <span data-fast-type class="text-xs font-medium text-amber-300">in 7m</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[#16161D] text-xs text-[#7D808A]">
+                <span data-fast-type>Alert set: 30m &amp; 5m before release</span>
+              </div>
+            </div>
+
+            <!-- Center: 3D Spinning Dotted Globe -->
+            <div class="lg:col-span-6 relative min-h-[330px] flex items-center justify-center select-none overflow-hidden">
+              <canvas id="globeCanvas" width="640" height="360" class="w-full max-w-[640px] h-[330px] cursor-grab active:cursor-grabbing block"></canvas>
+            </div>
+
+            <!-- Right: Upcoming -->
+            <div class="lg:col-span-3 p-5 border-t lg:border-t-0 lg:border-l border-[#18181F] flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <span data-fast-type class="text-xs font-semibold uppercase tracking-wider text-[#6E6E77]">Upcoming</span>
+                <span data-fast-type class="text-xs text-[#6E6E77] num">4 queued</span>
+              </div>
+
+              <div id="upcomingQueue" class="divide-y divide-[#15151C] flex-1 flex flex-col justify-around"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row (Inside the Same Square Card Background): Market Sessions -->
+          <div class="p-4 border-t border-[#18181F] space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span data-fast-type class="font-semibold text-[#8A8A93] uppercase tracking-wider">Market Sessions</span>
+              <span data-fast-type class="text-[#A1A1AA] font-medium">London · New York Overlap Active</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-[#0F0F13] border border-[#191921]">
+                <div class="flex items-center gap-1.5 text-[#7D808A] font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#3F3F46]"></span>
+                  <span data-fast-type>Sydney</span>
+                </div>
+                <div data-fast-type class="mt-1 text-[#6E6E77] num">6:00 AM – 3:00 PM</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0F0F13] border border-[#191921]">
+                <div class="flex items-center gap-1.5 text-[#7D808A] font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#3F3F46]"></span>
+                  <span data-fast-type>Tokyo</span>
+                </div>
+                <div data-fast-type class="mt-1 text-[#6E6E77] num">8:00 AM – 5:00 PM</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#131319] border border-[#252530]">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5 text-[#EDEDEF] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span data-fast-type>London</span>
+                  </div>
+                  <span data-fast-type class="text-emerald-400 font-medium">Open</span>
+                </div>
+                <div data-fast-type class="mt-1 text-[#8A8A93] num">4:00 PM – 1:00 AM</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#181820] border border-[#363644]">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5 text-[#FAFAFA] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#FAFAFA]"></span>
+                    <span data-fast-type>New York</span>
+                  </div>
+                  <span data-fast-type class="text-[#FAFAFA] font-medium">Open</span>
+                </div>
+                <div data-fast-type class="mt-1 text-[#D4D4D8] num">10:30 PM – 5:00 AM</div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="relative h-1.5 rounded-full bg-[#15151B]">
+                <!-- London lead-in (4:00 PM = 66.7% to 10:30 PM = 93.75%) -->
+                <div class="absolute top-0 bottom-0 rounded-full bg-[#2E2E3A] timeline-sweep" style="left: 66.7%; width: 27.05%;"></div>
+                <!-- New York open (10:30 PM = 93.75% to 12:00 AM = 100%) -->
+                <div class="absolute top-0 bottom-0 rounded-full bg-[#F4F4F6] timeline-sweep" style="left: 93.75%; width: 6.25%;"></div>
+                <!-- Live Now marker (10:53 PM = 95.35%) -->
+                <div class="absolute -top-2 bottom-[-8px] w-[2px] bg-[#FAFAFA]" style="left: 95.35%;" title="Now · 10:53 PM PHT">
+                  <span class="block w-2 h-2 rounded-full bg-[#FAFAFA] -ml-[3px] -mt-0.5"></span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-[#6E6E77] num mt-2">
+                <span>12:00 AM</span>
+                <span>6:00 AM</span>
+                <span>12:00 PM</span>
+                <span>6:00 PM</span>
+                <span class="text-[#D4D4D8] font-medium">Now · 10:53 PM</span>
+                <span>11:59 PM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TODAY'S NEWS -->
+        <section class="float-card pitch-card rounded-2xl p-4 space-y-3" style="animation-delay: 160ms;">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#17171E]">
+            <div>
+              <span data-fast-type class="text-sm md:text-base font-semibold text-[#FAFAFA]">Today's News</span>
+              <span data-fast-type class="text-xs text-[#7D808A] ml-2">Friday, December 18 · Click any folder icon for details</span>
+            </div>
+
+            <div id="todayFolderFilter" class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button data-tf="all" type="button" class="px-2.5 py-1 rounded-lg bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer">All Folders</button>
+              <button data-tf="high" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#101015] hover:bg-[#181820] text-[#A1A1AA] cursor-pointer">
+                <span class="folder-slot" data-folder="high"></span><span>High</span>
+              </button>
+              <button data-tf="medium" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#101015] hover:bg-[#181820] text-[#A1A1AA] cursor-pointer">
+                <span class="folder-slot" data-folder="medium"></span><span>Medium</span>
+              </button>
+              <button data-tf="low" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#101015] hover:bg-[#181820] text-[#A1A1AA] cursor-pointer">
+                <span class="folder-slot" data-folder="low"></span><span>Low</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden sm:grid grid-cols-12 gap-2 px-3 text-xs font-medium text-[#6E6E77]">
+            <div class="col-span-2">Time</div>
+            <div class="col-span-1">Currency</div>
+            <div class="col-span-2">Folder</div>
+            <div class="col-span-4">Event</div>
+            <div class="col-span-1 text-right">Actual</div>
+            <div class="col-span-1 text-right">Forecast</div>
+            <div class="col-span-1 text-right">Previous</div>
+          </div>
+
+          <div id="todayNewsRows" class="divide-y divide-[#14141B]"></div>
+        </section>
+
+        <!-- 4. WEEK'S NEWS (Following Days Separated by Date — Monthly Grid Removed) -->
+        <section class="float-card pitch-card rounded-2xl p-4 space-y-3" style="animation-delay: 220ms;">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#17171E]">
+            <div>
+              <span data-fast-type class="text-sm md:text-base font-semibold text-[#FAFAFA]">Week's News</span>
+              <span data-fast-type class="text-xs text-[#7D808A] ml-2">Upcoming days separated by date · Dec 21 – Dec 25</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs text-[#8A8A93]">
+              <span class="inline-flex items-center gap-1.5"><span class="folder-slot" data-folder="high"></span>High</span>
+              <span class="inline-flex items-center gap-1.5"><span class="folder-slot" data-folder="medium"></span>Medium</span>
+              <span class="inline-flex items-center gap-1.5"><span class="folder-slot" data-folder="low"></span>Low</span>
+              <span class="inline-flex items-center gap-1.5"><span class="folder-slot" data-folder="holiday"></span>Holiday</span>
+            </div>
+          </div>
+
+          <div id="weeksNewsList" class="space-y-4"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- OVERLAPPING SQUARE DETAIL TAB (Opens on Clicking Any Folder Icon) -->
+    <div id="folderModalWrap" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-[3px]">
+      <div id="folderSquareCard" class="square-pop w-full max-w-[420px] min-h-[390px] rounded-2xl bg-[#0D0D11] border border-[#262632] shadow-[0_28px_90px_rgba(0,0,0,0.9)] p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-3.5">
+          <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#1B1B24]">
+            <div class="space-y-1">
+              <div id="sqFolderBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold"></div>
+              <div id="sqTitle" class="text-base font-bold text-[#FAFAFA] pt-1"></div>
+              <div id="sqMeta" class="text-xs text-[#8A8A93] num"></div>
+            </div>
+            <button id="closeSquareBtn" type="button" class="w-7 h-7 rounded-lg bg-[#16161E] hover:bg-[#20202C] text-[#A1A1AA] text-xs cursor-pointer shrink-0">✕</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-xs num">
+            <div class="p-2.5 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Actual</div>
+              <div id="sqActual" class="text-sm font-bold text-[#FAFAFA] mt-0.5"></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Forecast</div>
+              <div id="sqForecast" class="text-sm font-semibold text-[#D4D4D8] mt-0.5"></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#121218] border border-[#1E1E28]">
+              <div class="text-[#7D808A]">Previous</div>
+              <div id="sqPrev" class="text-sm font-semibold text-[#8A8A93] mt-0.5"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-[#111116] border border-[#1C1C25] space-y-1">
+              <div class="font-semibold text-[#A1A1AA]">Forex Factory · Measures</div>
+              <p id="sqMeasures" class="text-[#D4D4D8] leading-relaxed"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111116] border border-[#1C1C25] space-y-1">
+              <div class="font-semibold text-[#A1A1AA]">Usual Effect</div>
+              <p id="sqEffect" class="text-[#FAFAFA] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#191922] text-xs">
+          <span id="sqVerdict" class="px-2.5 py-1 rounded-lg font-semibold"></span>
+          <button id="doneSquareBtn" type="button" class="px-4 py-1.5 rounded-lg bg-[#F4F4F6] text-[#050506] font-semibold cursor-pointer hover:bg-white transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const FOLDER_META = {
+      high:    { color: '#EF4444', tab: '#FCA5A5', label: 'Red Folder · High Impact',    bg: 'rgba(239,68,68,0.14)',   border: 'rgba(239,68,68,0.34)',   text: '#FCA5A5' },
+      medium:  { color: '#F97316', tab: '#FDBA74', label: 'Orange Folder · Medium Impact',bg: 'rgba(249,115,22,0.14)',  border: 'rgba(249,115,22,0.34)',  text: '#FDBA74' },
+      low:     { color: '#EAB308', tab: '#FDE047', label: 'Yellow Folder · Low Impact',  bg: 'rgba(234,179,8,0.14)',   border: 'rgba(234,179,8,0.34)',   text: '#FDE047' },
+      holiday: { color: '#71717A', tab: '#D4D4D8', label: 'Gray Folder · Bank Holiday',  bg: 'rgba(113,113,122,0.18)', border: 'rgba(113,113,122,0.36)', text: '#D4D4D8' }
+    };
+
+    function folderSvg(type, cls = 'w-4 h-3.5') {
+      const m = FOLDER_META[type] || FOLDER_META.low;
+      return `
+        <svg viewBox="0 0 20 16" class="${cls} shrink-0 inline-block" fill="none">
+          <path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h4.3a1.5 1.5 0 0 1 1.06.44l1.1 1.1a.5.5 0 0 0 .35.15H17A1.5 1.5 0 0 1 18.5 4.7v8.8A1.5 1.5 0 0 1 17 15H3a1.5 1.5 0 0 1-1.5-1.5V3z" fill="${m.color}"/>
+          <path d="M1.5 5.2h17v8.3A1.5 1.5 0 0 1 17 15H3a1.5 1.5 0 0 1-1.5-1.5V5.2z" fill="${m.color}" fill-opacity="0.88"/>
+          <path d="M3 2.3h4.1l.9.9H2.5V2.8A.5.5 0 0 1 3 2.3z" fill="${m.tab}" fill-opacity="0.65"/>
+        </svg>
+      `;
+    }
+
+    document.querySelectorAll('.folder-slot').forEach((el) => {
+      el.innerHTML = folderSvg(el.getAttribute('data-folder'), 'w-3.5 h-3');
+    });
+
+    // 1. HEADER TYPEWRITER
+    const HEADER_TEXT = "News";
+    let hdrTimer = null;
+    function runHeaderTypewriter() {
+      clearTimeout(hdrTimer);
+      const el = document.getElementById('typewriterText');
+      const cur = document.getElementById('headerCursor');
+      el.textContent = '';
+      cur.style.display = 'inline-block';
+      let i = 0;
+      function tick() {
+        if (i <= HEADER_TEXT.length) {
+          el.textContent = HEADER_TEXT.slice(0, i);
+          i++;
+          hdrTimer = setTimeout(tick, 55);
+        } else {
+          hdrTimer = setTimeout(() => { cur.style.display = 'none'; }, 160);
+        }
+      }
+      tick();
+    }
+
+    // 2. FAST ZERO-JITTER TYPING
+    let fastTimers = [];
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function runFastTyping() {
+      fastTimers.forEach((t) => clearTimeout(t));
+      fastTimers = [];
+      document.querySelectorAll('[data-fast-type]').forEach((el, idx) => {
+        if (!el.dataset.origText) el.dataset.origText = el.textContent.trim();
+        const full = el.dataset.origText;
+        if (!full) return;
+        el.innerHTML = `<span style="opacity:0">${esc(full)}</span>`;
+        let pos = 0;
+        const start = setTimeout(() => {
+          function step() {
+            pos++;
+            if (pos < full.length) {
+              el.innerHTML = `${esc(full.slice(0, pos))}<span style="opacity:0">${esc(full.slice(pos))}</span>`;
+              fastTimers.push(setTimeout(step, 14));
+            } else {
+              el.textContent = full;
+            }
+          }
+          step();
+        }, 45 + Math.min(idx * 8, 260));
+        fastTimers.push(start);
+      });
+    }
+
+    // 3. SIDEBAR COLLAPSE & ALERT BUTTON
+    let collapsed = false;
+    document.getElementById('collapseBtn').onclick = () => {
+      collapsed = !collapsed;
+      document.getElementById('sidebar').style.width = collapsed ? '56px' : '198px';
+      document.getElementById('collapseBtn').textContent = collapsed ? '»' : '«';
+      document.querySelectorAll('.nav-label').forEach((el) => {
+        el.style.display = collapsed ? 'none' : '';
+      });
+    };
+    let quiet = false;
+    document.getElementById('quietBtn').onclick = (e) => {
+      quiet = !quiet;
+      e.currentTarget.textContent = quiet ? '🔕' : '🔔';
+    };
+
+    // 4. 3D SPINNING DOTTED GLOBE (12-hour AM/PM labels)
+    (function initSpinningGlobe() {
+      const canvas = document.getElementById('globeCanvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.75);
+      const W = 640, H = 360;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      const REGIONS = [
+        [52, 71, -166, -62], [26, 52, -125, -67], [14, 27, -110, -82], [60, 81, -54, -20],
+        [-12, 11, -80, -35], [-28, -12, -73, -39], [-54, -28, -73, -55],
+        [50, 59, -10, 2], [36, 58, -9, 30], [58, 70, 5, 32],
+        [12, 35, -17, 50], [-11, 12, 9, 51], [-35, -11, 13, 39], [-25, -13, 44, 50],
+        [50, 73, 30, 175], [14, 42, 35, 62], [8, 33, 68, 89], [21, 50, 88, 123],
+        [2, 22, 96, 109], [6, 19, 119, 126], [-8, 4, 96, 138], [31, 45, 130, 145],
+        [-38, -12, 114, 153], [-46, -35, 167, 178]
+      ];
+
+      function isLand(lat, lon) {
+        const j = Math.sin(lat * 0.42) * Math.cos(lon * 0.33) * 2.6 + Math.sin((lat + lon) * 0.7) * 1.4;
+        for (let i = 0; i < REGIONS.length; i++) {
+          const [a0, a1, o0, o1] = REGIONS[i];
+          if (lat >= a0 - j && lat <= a1 + j && lon >= o0 - j && lon <= o1 + j) return true;
+        }
+        return false;
+      }
+
+      const N = 6200;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      const dots = [];
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;
+        const rad = Math.sqrt(1 - y * y);
+        const theta = golden * i;
+        const x = Math.cos(theta) * rad;
+        const z = Math.sin(theta) * rad;
+        const lat = (Math.asin(y) * 180) / Math.PI;
+        const lon = (Math.atan2(z, x) * 180) / Math.PI;
+        const land = isLand(lat, lon);
+        if (land || i % 5 === 0) dots.push({ x, y, z, land });
+      }
+
+      const HUBS = [
+        { name: 'New York', status: 'Open · 10:30 PM – 5:00 AM', lat: 40.71, lon: -74.0, hot: true },
+        { name: 'London',   status: 'Open · 4:00 PM – 1:00 AM',  lat: 51.51, lon: -0.13, hot: false },
+        { name: 'Tokyo',    status: 'Opens 8:00 AM',             lat: 35.68, lon: 139.69, hot: false },
+        { name: 'Sydney',   status: 'Opens 6:00 AM',             lat: -33.86, lon: 151.21, hot: false }
+      ].map((h) => {
+        const phi = (h.lat * Math.PI) / 180;
+        const lam = (h.lon * Math.PI) / 180;
+        return { ...h, x: Math.cos(phi) * Math.cos(lam), y: Math.sin(phi), z: Math.cos(phi) * Math.sin(lam) };
+      });
+
+      let rotY = -2.0;
+      const tiltX = 0.22;
+      let dragging = false, lastX = 0;
+
+      canvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.008;
+        lastX = e.clientX;
+      });
+
+      function project(pt, R, cx, cy, cosY, sinY, cosX, sinX) {
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.x * sinY + pt.z * cosY;
+        const y2 = pt.y * cosX - z1 * sinX;
+        const z2 = pt.y * sinX + z1 * cosX;
+        return { sx: cx + x1 * R, sy: cy - y2 * R, z: z2 };
+      }
+
+      function drawGraticule(R, cx, cy, cosY, sinY, cosX, sinX) {
+        ctx.save();
+        ctx.setLineDash([1.4, 4.2]);
+        ctx.lineWidth = 0.65;
+        const drawCurve = (points, alpha) => {
+          ctx.beginPath();
+          let drawing = false;
+          points.forEach((pt) => {
+            const p = project(pt, R, cx, cy, cosY, sinY, cosX, sinX);
+            if (p.z > -0.08) {
+              if (!drawing) { ctx.moveTo(p.sx, p.sy); drawing = true; }
+              else ctx.lineTo(p.sx, p.sy);
+            } else {
+              drawing = false;
+            }
+          });
+          ctx.strokeStyle = `rgba(214, 218, 228, ${alpha})`;
+          ctx.stroke();
+        };
+
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const phi = (lat * Math.PI) / 180;
+          const points = [];
+          for (let lon = -180; lon <= 180; lon += 4) {
+            const lam = (lon * Math.PI) / 180;
+            points.push({ x: Math.cos(phi) * Math.cos(lam), y: Math.sin(phi), z: Math.cos(phi) * Math.sin(lam) });
+          }
+          drawCurve(points, lat === 0 ? 0.16 : 0.075);
+        }
+
+        for (let lon = -150; lon <= 180; lon += 30) {
+          const lam = (lon * Math.PI) / 180;
+          const points = [];
+          for (let lat = -88; lat <= 88; lat += 4) {
+            const phi = (lat * Math.PI) / 180;
+            points.push({ x: Math.cos(phi) * Math.cos(lam), y: Math.sin(phi), z: Math.cos(phi) * Math.sin(lam) });
+          }
+          drawCurve(points, 0.07);
+        }
+        ctx.restore();
+      }
+
+      function spherePoint(lat, lon) {
+        const phi = (lat * Math.PI) / 180;
+        const lam = (lon * Math.PI) / 180;
+        return { x: Math.cos(phi) * Math.cos(lam), y: Math.sin(phi), z: Math.cos(phi) * Math.sin(lam) };
+      }
+
+      function drawLandWireframe(R, cx, cy, cosY, sinY, cosX, sinX) {
+        const step = 2.4;
+        const drawSegment = (a, b, color, width) => {
+          const p1 = project(spherePoint(a.lat, a.lon), R, cx, cy, cosY, sinY, cosX, sinX);
+          const p2 = project(spherePoint(b.lat, b.lon), R, cx, cy, cosY, sinY, cosX, sinX);
+          if (p1.z < 0.015 && p2.z < 0.015) return;
+          ctx.beginPath();
+          ctx.moveTo(p1.sx, p1.sy);
+          ctx.lineTo(p2.sx, p2.sy);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        };
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let lat = -84; lat < 84; lat += step) {
+          for (let lon = -180; lon < 180; lon += step) {
+            const centerLat = lat + step / 2;
+            const centerLon = lon + step / 2;
+            if (!isLand(centerLat, centerLon)) continue;
+
+            const east = isLand(centerLat, centerLon + step);
+            const north = isLand(centerLat + step, centerLon);
+            const west = isLand(centerLat, centerLon - step);
+            const south = isLand(centerLat - step, centerLon);
+
+            // Bright outer coastline where a land cell meets the ocean.
+            if (!east) drawSegment({ lat, lon: lon + step }, { lat: lat + step, lon: lon + step }, 'rgba(244,244,246,0.72)', 1.05);
+            if (!north) drawSegment({ lat: lat + step, lon }, { lat: lat + step, lon: lon + step }, 'rgba(244,244,246,0.72)', 1.05);
+            if (!west) drawSegment({ lat, lon }, { lat: lat + step, lon }, 'rgba(244,244,246,0.72)', 1.05);
+            if (!south) drawSegment({ lat, lon }, { lat, lon: lon + step }, 'rgba(244,244,246,0.72)', 1.05);
+
+            // Finer internal boundary texture, clipped conceptually by the land mask.
+            const seed = Math.sin(centerLat * 1.91 + centerLon * 2.37) * 43758.5453;
+            const chance = seed - Math.floor(seed);
+            if (east && chance > 0.32) {
+              drawSegment({ lat: lat + step / 2, lon }, { lat: lat + step / 2, lon: lon + step }, 'rgba(224,226,234,0.25)', 0.55);
+            }
+            if (north && chance < 0.68) {
+              drawSegment({ lat, lon: lon + step / 2 }, { lat: lat + step, lon: lon + step / 2 }, 'rgba(224,226,234,0.25)', 0.55);
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawCountryBoundaries(R, cx, cy, cosY, sinY, cosX, sinX) {
+        const countries = window.LIFE_MAXXING_COUNTRIES;
+        if (!countries || !countries.features) {
+          drawLandWireframe(R, cx, cy, cosY, sinY, cosX, sinX);
+          return;
+        }
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 0.78;
+        ctx.strokeStyle = 'rgba(244,244,246,0.7)';
+
+        const drawRing = (ring) => {
+          ctx.beginPath();
+          let drawing = false;
+          ring.forEach(([lon, lat]) => {
+            const p = project(spherePoint(lat, lon), R, cx, cy, cosY, sinY, cosX, sinX);
+            if (p.z > -0.06) {
+              if (!drawing) { ctx.moveTo(p.sx, p.sy); drawing = true; }
+              else ctx.lineTo(p.sx, p.sy);
+            } else {
+              drawing = false;
+            }
+          });
+          ctx.stroke();
+        };
+
+        countries.features.forEach((feature) => {
+          const geometry = feature.geometry;
+          if (!geometry) return;
+          if (geometry.type === 'Polygon') geometry.coordinates.forEach(drawRing);
+          if (geometry.type === 'MultiPolygon') geometry.coordinates.forEach((polygon) => polygon.forEach(drawRing));
+        });
+
+        ctx.restore();
+      }
+
+      let pulse = 0;
+      function frame() {
+        if (!dragging) rotY += 0.0036;
+        pulse += 0.05;
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2 + 3, R = 137;
+
+        const grad = ctx.createRadialGradient(cx - 30, cy - 30, R * 0.15, cx, cy, R);
+        grad.addColorStop(0, '#232630');
+        grad.addColorStop(0.48, '#11131A');
+        grad.addColorStop(0.82, '#0A0B0F');
+        grad.addColorStop(1, '#1D2029');
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        const atmosphere = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.42, R * 0.55, cx, cy, R * 1.08);
+        atmosphere.addColorStop(0, 'rgba(255,255,255,0)');
+        atmosphere.addColorStop(0.78, 'rgba(172,184,214,0.015)');
+        atmosphere.addColorStop(0.96, 'rgba(212,220,240,0.18)');
+        atmosphere.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 1.08, 0, Math.PI * 2);
+        ctx.fillStyle = atmosphere;
+        ctx.fill();
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(226,232,246,0.28)';
+        ctx.stroke();
+
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+        drawGraticule(R, cx, cy, cosY, sinY, cosX, sinX);
+        drawCountryBoundaries(R, cx, cy, cosY, sinY, cosX, sinX);
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const p = project(d, R, cx, cy, cosY, sinY, cosX, sinX);
+          if (p.z < -0.05) continue;
+          if (d.land) {
+            const alpha = 0.08 + Math.max(0, p.z) * 0.18;
+            const size = 0.35 + Math.max(0, p.z) * 0.35;
+            ctx.fillStyle = `rgba(232, 232, 238, ${alpha.toFixed(2)})`;
+            ctx.fillRect(p.sx - size / 2, p.sy - size / 2, size, size);
+          } else if (p.z > 0.05) {
+            const size = 0.48 + p.z * 0.34;
+            ctx.fillStyle = `rgba(255, 255, 255, ${(0.025 + p.z * 0.04).toFixed(3)})`;
+            ctx.fillRect(p.sx - size / 2, p.sy - size / 2, size, size);
+          }
+        }
+
+        ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        HUBS.forEach((h) => {
+          const p = project(h, R, cx, cy, cosY, sinY, cosX, sinX);
+          if (p.z < 0.18) return;
+          const vis = Math.min(1, (p.z - 0.18) / 0.35);
+
+          if (h.hot) {
+            const pr = 4 + (Math.sin(pulse) * 0.5 + 0.5) * 5;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, pr, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(239, 68, 68, ${(0.55 * vis).toFixed(2)})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = h.hot ? `rgba(248, 113, 113, ${vis})` : `rgba(250, 250, 250, ${vis})`;
+          ctx.fill();
+
+          const dir = p.sx >= cx ? 1 : -1;
+          const lx = p.sx + dir * 16;
+          const ly = p.sy - 8;
+
+          ctx.beginPath();
+          ctx.moveTo(p.sx, p.sy);
+          ctx.lineTo(lx, ly);
+          ctx.lineTo(lx + dir * 10, ly);
+          ctx.strokeStyle = `rgba(255,255,255,${(0.3 * vis).toFixed(2)})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          ctx.textAlign = dir > 0 ? 'left' : 'right';
+          const tx = lx + dir * 13;
+          ctx.fillStyle = `rgba(244,244,246,${(0.94 * vis).toFixed(2)})`;
+          ctx.fillText(h.name, tx, ly - 1);
+          ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+          ctx.fillStyle = `rgba(138,138,147,${(0.85 * vis).toFixed(2)})`;
+          ctx.fillText(h.status, tx, ly + 13);
+          ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+        });
+
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    // 5. FOREX FACTORY DATA — TODAY (Fri, Dec 18) + WEEK'S NEWS (Mon Dec 21 – Fri Dec 25), ALL 12H AM/PM
+    const TODAY_EVENTS = [
+      { id: 'rig',    dateGroup: 'Friday, December 18', time: '2:00 AM',  ccy: 'USD', folder: 'low',    title: 'Baker Hughes Oil Rig Count',     actual: '482',     forecast: '—',     prev: '480',   verdict: 'Low Impact',      measures: 'Number of active US oil drilling rigs.', effect: 'Minor energy-sector indicator; minimal direct USD volatility.' },
+      { id: 'pce',    dateGroup: 'Friday, December 18', time: '9:30 PM',  ccy: 'USD', folder: 'high',   title: 'Core PCE Price Index m/m',       actual: '0.3%',    forecast: '0.3%',  prev: '0.2%',  verdict: 'In-Line',         measures: 'Change in the price of goods and services purchased by consumers, excluding food and energy — the Fed’s primary inflation gauge.', effect: 'Actual > Forecast is good for currency (Bullish USD).' },
+      { id: 'pi',     dateGroup: 'Friday, December 18', time: '9:30 PM',  ccy: 'USD', folder: 'medium', title: 'Personal Income m/m',            actual: '0.5%',    forecast: '0.4%',  prev: '0.6%',  verdict: 'Bullish USD',     measures: 'Change in the total value of income received from all sources by consumers.', effect: 'Actual > Forecast is good for currency (supports future consumer spending).' },
+      { id: 'uom',    dateGroup: 'Friday, December 18', time: '11:00 PM', ccy: 'USD', folder: 'high',   title: 'Revised UoM Consumer Sentiment', actual: 'Pending', forecast: '74.2',  prev: '74.0',  verdict: 'Pending Release', measures: 'Composite index based on surveyed consumers rating current and future US economic conditions.', effect: 'Actual > Forecast is good for currency (Bullish USD).' },
+      { id: 'uominf', dateGroup: 'Friday, December 18', time: '11:00 PM', ccy: 'USD', folder: 'medium', title: 'Revised UoM Inflation Expect.',  actual: 'Pending', forecast: '2.9%',  prev: '2.8%',  verdict: 'Pending Release', measures: 'Percentage that consumers expect prices of goods and services to change during the next 12 months.', effect: 'Actual > Forecast is hawkish for USD yields.' }
+    ];
+
+    const WEEKS_EVENTS = [
+      { id: 'w1', dateGroup: 'Monday, December 21',    time: '9:30 PM',  ccy: 'USD', folder: 'low',     title: 'Chicago Fed National Activity Index', actual: '—', forecast: '-0.18', prev: '-0.40', verdict: 'Upcoming', measures: 'Weighted average of 85 monthly indicators of national economic activity.', effect: 'Actual > Forecast indicates above-trend economic growth.' },
+      { id: 'w2', dateGroup: 'Tuesday, December 22',   time: '9:30 PM',  ccy: 'USD', folder: 'high',    title: 'Final GDP q/q',                       actual: '—', forecast: '2.8%',  prev: '2.8%',  verdict: 'Upcoming', measures: 'Annualized change in the inflation-adjusted value of all goods and services produced by the economy.', effect: 'Actual > Forecast is good for currency (Bullish USD).' },
+      { id: 'w3', dateGroup: 'Tuesday, December 22',   time: '11:00 PM', ccy: 'USD', folder: 'medium',  title: 'CB Consumer Confidence',              actual: '—', forecast: '113.0', prev: '111.7', verdict: 'Upcoming', measures: 'Survey of ~3,000 households rating current and future economic conditions.', effect: 'Actual > Forecast is good for currency (Bullish USD).' },
+      { id: 'w4', dateGroup: 'Wednesday, December 23', time: '9:30 PM',  ccy: 'USD', folder: 'high',    title: 'Core Durable Goods Orders m/m',       actual: '—', forecast: '0.3%',  prev: '0.1%',  verdict: 'Upcoming', measures: 'Change in the total value of new purchase orders placed with manufacturers for durable goods, excluding transportation.', effect: 'Actual > Forecast is good for currency (Bullish USD).' },
+      { id: 'w5', dateGroup: 'Wednesday, December 23', time: '9:30 PM',  ccy: 'USD', folder: 'high',    title: 'Unemployment Claims',                 actual: '—', forecast: '221K',  prev: '214K',  verdict: 'Upcoming', measures: 'Number of individuals who filed for unemployment insurance for the first time during the past week.', effect: 'Inverted polarity: Actual < Forecast is good for currency (Bullish USD).' },
+      { id: 'w6', dateGroup: 'Wednesday, December 23', time: '11:00 PM', ccy: 'USD', folder: 'medium',  title: 'New Home Sales',                      actual: '—', forecast: '665K',  prev: '610K',  verdict: 'Upcoming', measures: 'Annualized number of new single-family homes sold during the previous month.', effect: 'Actual > Forecast is positive for USD.' },
+      { id: 'w7', dateGroup: 'Thursday, December 24',  time: '11:30 PM', ccy: 'USD', folder: 'low',     title: 'Natural Gas Storage',                 actual: '—', forecast: '-125B', prev: '-190B', verdict: 'Upcoming', measures: 'Change in the number of cubic feet of natural gas held in underground storage.', effect: 'Primarily impacts energy contracts; minor USD effect.' },
+      { id: 'w8', dateGroup: 'Friday, December 25',    time: 'All Day',  ccy: 'USD', folder: 'holiday', title: 'Bank Holiday — Christmas Day',        actual: '—', forecast: '—',     prev: '—',     verdict: 'Market Closed', measures: 'US banks and major exchanges are closed in observance of Christmas Day.', effect: 'Thin liquidity across global markets; avoid execution.' }
+    ];
+
+    const ALL_EVENTS = [...TODAY_EVENTS, ...WEEKS_EVENTS];
+
+    // 6. UPCOMING QUEUE IN GLOBE HERO
+    function renderUpcomingQueue() {
+      const queue = [
+        TODAY_EVENTS.find((e) => e.id === 'uom'),
+        WEEKS_EVENTS.find((e) => e.id === 'w2'),
+        WEEKS_EVENTS.find((e) => e.id === 'w4'),
+        WEEKS_EVENTS.find((e) => e.id === 'w5')
+      ];
+      const el = document.getElementById('upcomingQueue');
+      el.innerHTML = queue.map((ev, idx) => `
+        <button data-ev-open="${ev.id}" type="button" class="w-full py-2 flex items-center justify-between gap-2 text-left hover:bg-white/[0.03] px-1.5 rounded-lg cursor-pointer transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-xs text-[#52525B] num font-medium">0${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-[#FAFAFA] truncate">${ev.title}</div>
+              <div class="flex items-center gap-1.5 text-xs text-[#7D808A] mt-0.5 num">
+                ${folderSvg(ev.folder, 'w-3.5 h-3')}
+                <span>${ev.ccy} · ${ev.time}</span>
+              </div>
+            </div>
+          </div>
+          <span class="text-xs text-[#8A8A93] shrink-0">${ev.dateGroup.split(',')[1].trim().replace('December', 'Dec')}</span>
+        </button>
+      `).join('');
+
+      el.querySelectorAll('button[data-ev-open]').forEach((b) => {
+        b.onclick = () => openOverlapSquare(ALL_EVENTS.find((x) => x.id === b.getAttribute('data-ev-open')));
+      });
+    }
+
+    // 7. SECTION 3: TODAY'S NEWS
+    let todayFilter = 'all';
+    function renderEventRow(ev) {
+      const fm = FOLDER_META[ev.folder];
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 px-3 py-2.5 hover:bg-white/[0.025] rounded-xl transition-colors text-xs">
+          <div class="sm:col-span-2 num font-semibold text-[#FAFAFA]">${ev.time}</div>
+          <div class="hidden sm:block sm:col-span-1 text-[#D4D4D8] font-medium">🇺🇸 ${ev.ccy}</div>
+          <div class="sm:col-span-2">
+            <button data-folder-ev="${ev.id}" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-transform hover:scale-[1.03]" style="background:${fm.bg};border:1px solid ${fm.border};color:${fm.text};">
+              ${folderSvg(ev.folder, 'w-4 h-3.5')}
+              <span class="font-medium capitalize">${ev.folder}</span>
+            </button>
+          </div>
+          <button data-folder-ev="${ev.id}" type="button" class="sm:col-span-4 text-left font-medium text-[#FAFAFA] hover:underline cursor-pointer truncate">
+            ${ev.title}
+          </button>
+          <div class="hidden sm:block sm:col-span-1 text-right num font-semibold text-[#FAFAFA]">${ev.actual}</div>
+          <div class="hidden sm:block sm:col-span-1 text-right num text-[#A1A1AA]">${ev.forecast}</div>
+          <div class="hidden sm:block sm:col-span-1 text-right num text-[#6E6E77]">${ev.prev}</div>
+        </div>
+      `;
+    }
+
+    function bindRowClicks(container) {
+      container.querySelectorAll('[data-folder-ev]').forEach((btn) => {
+        btn.onclick = () => {
+          const ev = ALL_EVENTS.find((x) => x.id === btn.getAttribute('data-folder-ev'));
+          openOverlapSquare(ev);
+        };
+      });
+    }
+
+    function renderTodayNews() {
+      const wrap = document.getElementById('todayNewsRows');
+      const rows = TODAY_EVENTS.filter((e) => todayFilter === 'all' || e.folder === todayFilter);
+      wrap.innerHTML = rows.map(renderEventRow).join('');
+      bindRowClicks(wrap);
+    }
+
+    document.querySelectorAll('#todayFolderFilter button').forEach((btn) => {
+      btn.onclick = () => {
+        todayFilter = btn.getAttribute('data-tf');
+        document.querySelectorAll('#todayFolderFilter button').forEach((b) => {
+          const act = b.getAttribute('data-tf') === todayFilter;
+          b.className = act
+            ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1C24] text-[#FAFAFA] font-medium cursor-pointer'
+            : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#101015] hover:bg-[#181820] text-[#A1A1AA] cursor-pointer';
+        });
+        renderTodayNews();
+      };
+    });
+
+    // 8. SECTION 4: WEEK'S NEWS (Separated Cleanly by Date)
+    function renderWeeksNews() {
+      const wrap = document.getElementById('weeksNewsList');
+      const groups = [];
+      WEEKS_EVENTS.forEach((ev) => {
+        let g = groups.find((x) => x.date === ev.dateGroup);
+        if (!g) {
+          g = { date: ev.dateGroup, items: [] };
+          groups.push(g);
+        }
+        g.items.push(ev);
+      });
+
+      wrap.innerHTML = groups.map((g) => `
+        <div class="rounded-xl bg-[#0D0D11] border border-[#17171F] overflow-hidden">
+          <div class="px-3.5 py-2 bg-[#111116] border-b border-[#181821] flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#EDEDEF]">${g.date}</span>
+            <span class="text-[#6E6E77] num">${g.items.length} ${g.items.length === 1 ? 'release' : 'releases'}</span>
+          </div>
+          <div class="divide-y divide-[#14141B] px-1">
+            ${g.items.map(renderEventRow).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      bindRowClicks(wrap);
+    }
+
+    // 9. OVERLAPPING SQUARE DETAIL TAB MODAL
+    function openOverlapSquare(ev) {
+      if (!ev) return;
+      const fm = FOLDER_META[ev.folder];
+
+      const badge = document.getElementById('sqFolderBadge');
+      badge.style.background = fm.bg;
+      badge.style.border = `1px solid ${fm.border}`;
+      badge.style.color = fm.text;
+      badge.innerHTML = `${folderSvg(ev.folder, 'w-4 h-3.5')}<span>${fm.label}</span>`;
+
+      document.getElementById('sqTitle').textContent = ev.title;
+      document.getElementById('sqMeta').textContent = `🇺🇸 ${ev.ccy} · ${ev.dateGroup} · ${ev.time} PHT`;
+      document.getElementById('sqActual').textContent = ev.actual;
+      document.getElementById('sqForecast').textContent = ev.forecast;
+      document.getElementById('sqPrev').textContent = ev.prev;
+      document.getElementById('sqMeasures').textContent = ev.measures;
+      document.getElementById('sqEffect').textContent = ev.effect;
+
+      const vEl = document.getElementById('sqVerdict');
+      vEl.textContent = ev.verdict;
+      vEl.className = ev.verdict === 'Bullish USD'
+        ? 'px-2.5 py-1 rounded-lg font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+        : ev.verdict === 'Bearish USD'
+          ? 'px-2.5 py-1 rounded-lg font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30'
+          : 'px-2.5 py-1 rounded-lg font-semibold bg-white/[0.06] text-[#D4D4D8] border border-white/10';
+
+      document.getElementById('folderModalWrap').classList.remove('hidden');
+    }
+
+    function closeOverlapSquare() {
+      document.getElementById('folderModalWrap').classList.add('hidden');
+    }
+
+    document.getElementById('closeSquareBtn').onclick = closeOverlapSquare;
+    document.getElementById('doneSquareBtn').onclick = closeOverlapSquare;
+    document.getElementById('folderModalWrap').onclick = (e) => {
+      if (e.target.id === 'folderModalWrap') closeOverlapSquare();
+    };
+    document.querySelector('[data-open-ev="uom"]').onclick = () => {
+      openOverlapSquare(TODAY_EVENTS.find((e) => e.id === 'uom'));
+    };
+
+    function playScreen3Intro() {
+      document.querySelectorAll('.float-card').forEach((c) => {
+        c.style.animation = 'none';
+        void c.offsetWidth;
+        c.style.animation = '';
+      });
+      renderUpcomingQueue();
+      renderTodayNews();
+      renderWeeksNews();
+      runHeaderTypewriter();
+      runFastTyping();
+    }
+
+    document.getElementById('replayIntroBtn').onclick = playScreen3Intro;
+    document.getElementById('refreshFeedsBtn').onclick = playScreen3Intro;
+
+    playScreen3Intro();
+  </script>
+</body>
+</html>

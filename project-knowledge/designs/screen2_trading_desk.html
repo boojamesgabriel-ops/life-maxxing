@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Maxxing — Screen 2 Trading Desk</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    @keyframes floatUpSmooth {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .float-card {
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: floatUpSmooth 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes calTileFlow {
+      0% {
+        opacity: 0;
+        transform: translate3d(-8px, 8px, 0) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    .cal-flow {
+      opacity: 0;
+      animation: calTileFlow 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes gaugeSweep {
+      0% { stroke-dashoffset: 100; }
+    }
+    .gauge-arc-flow {
+      animation: gaugeSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+    }
+
+    @keyframes radarBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.35);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .radar-poly-flow {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: radarBloom 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+    }
+
+    @keyframes barGrowX {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .bar-grow-left {
+      transform-origin: left center;
+      animation: barGrowX 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
+    }
+    .bar-grow-right {
+      transform-origin: right center;
+      animation: barGrowX 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
+    }
+
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 1; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes curtainSlideRight {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(620px); }
+    }
+    .curve-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawCurve 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .cum-curtain-flow {
+      animation: curtainSlideRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+
+    .pitch-card {
+      background: #0B0B0D;
+      border: 1px solid #18181D;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #202028;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#050506] text-[#F4F4F6] antialiased selection:bg-white/15 m-0 p-0">
+  <!-- Fixed Left Sidebar + Scrollable Main Stage -->
+  <div class="min-h-screen sm:h-screen sm:overflow-hidden flex flex-col sm:flex-row relative">
+
+    <!-- LEFT SIDEBAR NAVIGATION (Fixed full height on left) -->
+    <aside id="sidebar" class="w-full sm:w-[198px] sm:h-screen shrink-0 bg-[#08080A] border-b sm:border-b-0 sm:border-r border-[#16161B] flex flex-col justify-between transition-all duration-200 z-20">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-14 px-3.5 flex items-center justify-between border-b border-[#16161B]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="float-card w-6 h-6 rounded-md bg-[#F4F4F6] text-[#050506] font-bold text-xs flex items-center justify-center shrink-0 tracking-tight" style="animation-delay: 20ms;">
+              LM
+            </div>
+            <div class="nav-label truncate">
+              <div data-fast-type class="text-xs font-semibold tracking-tight text-[#F4F4F6] leading-none">Life Maxxing</div>
+              <div data-fast-type class="text-xs text-[#6E6E77] leading-none mt-1 font-mono">macOS · Local</div>
+            </div>
+          </div>
+          <button id="collapseBtn" type="button" title="Collapse Sidebar" class="hidden sm:flex w-5 h-5 rounded items-center justify-center text-[#6E6E77] hover:text-[#F4F4F6] hover:bg-white/5 text-xs cursor-pointer">
+            «
+          </button>
+        </div>
+
+        <!-- Sidebar Tabs -->
+        <nav class="p-2 flex sm:flex-col gap-0.5 overflow-x-auto">
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 30ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Overview</span>
+          </button>
+
+          <button type="button" class="float-card nav-item relative flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg bg-[#131318] text-[#F4F4F6] text-xs font-medium shrink-0 cursor-pointer border border-[#22222A]" style="animation-delay: 55ms;">
+            <span class="hidden sm:block absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r bg-[#F4F4F6]"></span>
+            <svg class="w-4 h-4 shrink-0 text-[#F4F4F6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span data-fast-type class="nav-label truncate">Trading Desk</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 80ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/></svg>
+            <span data-fast-type class="nav-label truncate">News</span>
+            <span data-fast-type class="nav-label ml-auto px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-mono text-xs">24m</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 130ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span data-fast-type class="nav-label truncate">Wealth & Tarsi</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 155ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-fast-type class="nav-label truncate">Habits & Upwell</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 180ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-fast-type class="nav-label truncate">Journal & Psychology</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 205ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span data-fast-type class="nav-label truncate">GitHub Projects</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 230ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-fast-type class="nav-label truncate">Analytics</span>
+          </button>
+
+          <button type="button" class="float-card nav-item flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[#7D808A] hover:text-[#F4F4F6] hover:bg-white/[0.03] text-xs font-medium shrink-0 cursor-pointer transition-colors" style="animation-delay: 255ms;">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><polyline points="8.5 12.5 7 22 12 19 17 22 15.5 12.5"/></svg>
+            <span data-fast-type class="nav-label truncate">Certificates</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="hidden sm:flex flex-col gap-2 p-2.5 border-t border-[#16161B]">
+        <div class="float-card nav-label px-2 py-1.5 rounded-lg bg-[#0D0D11] border border-[#18181F]" style="animation-delay: 280ms;">
+          <div class="flex items-center justify-between text-xs">
+            <span data-fast-type class="text-[#7D808A]">TradeLocker</span>
+            <span data-fast-type class="font-mono text-emerald-400">ALPHACAP ●</span>
+          </div>
+          <div class="flex items-center justify-between mt-0.5 text-xs text-[#6E6E77] font-mono">
+            <span data-fast-type>Auto-Sync</span>
+            <span data-fast-type>Read-Only</span>
+          </div>
+        </div>
+
+        <div class="float-card flex items-center gap-1" style="animation-delay: 300ms;">
+          <button id="syncBtn" type="button" class="flex-1 py-1 px-1.5 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs font-mono text-[#D4D4D8] cursor-pointer transition-colors">
+            <span data-fast-type>↻ Sync TL</span>
+          </button>
+          <button id="privacyBtn" type="button" title="Toggle Privacy Mode ($ → R)" class="py-1 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            👁
+          </button>
+          <button type="button" title="Settings & CSV Import" class="py-1 px-2 rounded-md bg-[#0E0E12] hover:bg-[#16161D] border border-[#1C1C24] text-xs text-[#A1A1AA] cursor-pointer transition-colors">
+            ⚙
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN SCROLLABLE TRADING DESK STAGE -->
+    <main class="flex-1 min-w-0 sm:h-screen sm:overflow-y-auto thin-scroll">
+      <div class="max-w-[1260px] mx-auto px-5 py-4 space-y-3.5 pb-10">
+
+        <!-- HEADER: CLEAN BOLDER TYPEWRITER ("Trading Desk") + DATE BELOW ("Friday 18 December") -->
+        <header class="flex flex-wrap items-start justify-between gap-3 pb-2 border-b border-[#14141A]">
+          <div>
+            <button id="replayIntroBtn" type="button" title="Click to replay screen intro" class="flex items-center gap-1.5 text-left cursor-pointer">
+              <span id="typewriterText" class="text-xl md:text-[22px] font-bold tracking-tight text-[#FAFAFA]"></span>
+              <span id="headerCursor" class="inline-block w-[3px] h-5 bg-[#FAFAFA] cursor-blink shrink-0"></span>
+            </button>
+            <div data-fast-type class="text-xs text-[#7D808A] mt-0.5">Friday 18 December</div>
+          </div>
+
+          <!-- Minimal Top-Right Account Selector (Open & Daily Room removed) -->
+          <div class="float-card flex items-center gap-2 pt-0.5" style="animation-delay: 110ms;">
+            <select id="accountSelect" class="px-3 py-1.5 rounded-lg bg-[#0F0F14] border border-[#23232D] text-[#F4F4F6] text-xs font-medium cursor-pointer focus:outline-none">
+              <option value="p1">Alpha Pro $5K · Phase 1</option>
+              <option value="p2">Alpha Pro $5K · Phase 2</option>
+              <option value="funded">Alpha Pro $5K · Funded</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- KPI ROW 1 (3 CARDS): Net P&L | Trade Win % | Profit Factor -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- 1. Net P&L -->
+          <div class="float-card pitch-card rounded-2xl px-4 py-3.5 flex flex-col justify-between min-h-[96px]" style="animation-delay: 50ms;">
+            <div class="flex items-center gap-2 text-xs text-[#8A8A93]">
+              <span data-fast-type>Net P&amp;L</span>
+              <span data-fast-type class="px-1.5 py-0.5 rounded bg-white/[0.05] text-[#A1A1AA] font-mono text-xs">16</span>
+            </div>
+            <div id="kpiNetPnl" data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-emerald-400 mt-2">
+              +$342.50
+            </div>
+          </div>
+
+          <!-- 2. Trade Win % -->
+          <div class="float-card pitch-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 min-h-[96px]" style="animation-delay: 90ms;">
+            <div>
+              <div data-fast-type class="text-xs text-[#8A8A93]">Trade win %</div>
+              <div data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-[#FAFAFA] mt-2">68.8%</div>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+              <svg viewBox="0 0 80 44" class="w-[78px] h-[42px] overflow-visible">
+                <path d="M 7 38 A 33 33 0 0 1 73 38" pathLength="100" fill="none" stroke="#23232C" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M 73 38 A 33 33 0 0 0 7 38" pathLength="100" fill="none" stroke="#BE123C" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="25 100" class="gauge-arc-flow"/>
+                <path d="M 7 38 A 33 33 0 0 1 73 38" pathLength="100" fill="none" stroke="#10B981" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="68.8 100" class="gauge-arc-flow"/>
+              </svg>
+              <div class="flex items-center gap-1.5 text-xs font-mono leading-none mt-0.5">
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">11</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white/5 text-[#8A8A93]">1</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400">4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Profit Factor -->
+          <div class="float-card pitch-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 min-h-[96px]" style="animation-delay: 130ms;">
+            <div>
+              <div data-fast-type class="text-xs text-[#8A8A93]">Profit factor</div>
+              <div data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-[#FAFAFA] mt-2">2.85</div>
+            </div>
+            <svg viewBox="0 0 52 52" class="w-12 h-12 -rotate-90 shrink-0">
+              <circle cx="26" cy="26" r="19" pathLength="100" fill="none" stroke="#23232C" stroke-width="5"/>
+              <circle cx="26" cy="26" r="19" pathLength="100" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-dasharray="100" style="stroke-dashoffset: 24;" class="gauge-arc-flow"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- KPI ROW 2 (2 CARDS): Day Win % | Avg Win/Loss -->
+        <section class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- 4. Day Win % -->
+          <div class="float-card sm:col-span-5 pitch-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 min-h-[96px]" style="animation-delay: 165ms;">
+            <div>
+              <div data-fast-type class="text-xs text-[#8A8A93]">Day win %</div>
+              <div data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-[#FAFAFA] mt-2">72.7%</div>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+              <svg viewBox="0 0 80 44" class="w-[78px] h-[42px] overflow-visible">
+                <path d="M 7 38 A 33 33 0 0 1 73 38" pathLength="100" fill="none" stroke="#23232C" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M 73 38 A 33 33 0 0 0 7 38" pathLength="100" fill="none" stroke="#BE123C" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="18.2 100" class="gauge-arc-flow"/>
+                <path d="M 7 38 A 33 33 0 0 1 73 38" pathLength="100" fill="none" stroke="#10B981" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="72.7 100" class="gauge-arc-flow"/>
+              </svg>
+              <div class="flex items-center gap-1.5 text-xs font-mono leading-none mt-0.5">
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">8</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white/5 text-[#8A8A93]">1</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400">2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Avg Win / Loss -->
+          <div class="float-card sm:col-span-7 pitch-card rounded-2xl px-4 py-3.5 flex flex-col justify-between min-h-[96px]" style="animation-delay: 200ms;">
+            <div class="flex items-center justify-between text-xs">
+              <span data-fast-type class="text-[#8A8A93]">Avg win/loss</span>
+              <span data-fast-type class="font-mono text-[#A1A1AA]">Target R:R · 1:1 – 1:3</span>
+            </div>
+
+            <div class="flex items-center gap-4 mt-2">
+              <span data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-[#FAFAFA] shrink-0">2.14</span>
+              <div class="flex-1 min-w-0">
+                <div class="w-full h-2 rounded-full bg-[#191920] overflow-hidden flex gap-0.5">
+                  <div class="h-full bg-emerald-400 rounded-l-full bar-grow-left" style="width: 68%"></div>
+                  <div class="h-full bg-rose-500 rounded-r-full bar-grow-right" style="width: 32%"></div>
+                </div>
+                <div class="flex items-center justify-between text-xs font-mono mt-1.5 leading-none">
+                  <span id="avgWinVal" data-fast-type class="text-emerald-400">+$53.50</span>
+                  <span id="avgLossVal" data-fast-type class="text-rose-400">-$25.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 3 (SOLO FULL-WIDTH ROW): MONTHLY P&L CALENDAR -->
+        <section class="float-card pitch-card rounded-2xl p-4" style="animation-delay: 230ms;">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <button type="button" class="w-7 h-7 rounded-md bg-[#111116] hover:bg-[#191922] border border-[#1E1E26] text-xs text-[#A1A1AA] cursor-pointer">‹</button>
+              <span data-fast-type class="text-sm md:text-base font-semibold text-[#FAFAFA]">December 2026</span>
+              <button type="button" class="w-7 h-7 rounded-md bg-[#111116] hover:bg-[#191922] border border-[#1E1E26] text-xs text-[#A1A1AA] cursor-pointer">›</button>
+              <button id="clearDayFilter" type="button" class="hidden px-2.5 py-0.5 rounded-md bg-white/10 text-xs font-mono text-[#FAFAFA] cursor-pointer">
+                All Days ✕
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs">
+              <div class="font-mono">
+                <span class="text-[#7D808A]">Monthly:</span>
+                <span id="calMonthTotal" data-fast-type class="text-emerald-400 font-semibold ml-1">+$342.50</span>
+                <span data-fast-type class="text-[#6E6E77] ml-1">· 11 days</span>
+              </div>
+              <div class="flex items-center bg-[#070709] p-0.5 rounded-lg border border-[#1B1B22] font-mono text-xs">
+                <button type="button" class="px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] cursor-pointer">Month</button>
+                <button type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer">Year</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-8 gap-2 text-xs text-[#6E6E77] font-medium text-center mb-2">
+            <span data-fast-type>Sun</span>
+            <span data-fast-type>Mon</span>
+            <span data-fast-type>Tue</span>
+            <span data-fast-type>Wed</span>
+            <span data-fast-type>Thu</span>
+            <span data-fast-type>Fri</span>
+            <span data-fast-type>Sat</span>
+            <span data-fast-type class="text-[#8A8A93]">Weekly</span>
+          </div>
+
+          <div id="calendarGrid" class="grid grid-cols-8 gap-2"></div>
+        </section>
+
+        <!-- ROW 4 (BELOW CALENDAR): EDGE SCORE (LEFT) + PRIORITIZED DAILY NET CUMULATIVE P&L (RIGHT) -->
+        <section class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- Left (5 cols): 5-Axis Edge Score Radar -->
+          <div class="float-card sm:col-span-5 pitch-card rounded-2xl p-4 flex flex-col justify-between min-h-[275px]" style="animation-delay: 280ms;">
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1.5">
+                <span data-fast-type class="text-sm font-semibold text-[#EDEDEF]">Edge Score</span>
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#3F3F46] text-[#8A8A93] text-xs leading-none">i</span>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono">
+                <span class="text-[#7D808A]">Target R:R</span>
+                <span data-fast-type class="px-2 py-0.5 rounded bg-white/[0.06] text-[#FAFAFA]">1:1 – 1:3</span>
+              </div>
+            </div>
+
+            <div class="flex-1 flex items-center justify-center py-2">
+              <svg id="radarSvg" viewBox="0 0 300 186" class="w-full max-w-[310px] h-[186px] block"></svg>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-[#16161D] text-xs font-mono">
+              <span class="text-[#7D808A]">Composite Score</span>
+              <span data-fast-type class="text-[#FAFAFA] font-semibold">84 / 100</span>
+            </div>
+          </div>
+
+          <!-- Right (7 cols): PRIORITIZED DAILY NET CUMULATIVE P&L (Matching Reference Screenshot) -->
+          <div class="float-card sm:col-span-7 pitch-card rounded-2xl p-4 flex flex-col justify-between min-h-[275px]" style="animation-delay: 320ms;">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div data-fast-type class="text-sm font-semibold text-[#EDEDEF]">Daily Net Cumulative P&amp;L</div>
+                <div id="cumHeroVal" data-fast-type class="text-2xl font-bold tracking-tight font-mono tabular-nums text-[#FAFAFA] mt-1">
+                  +$342.50
+                </div>
+              </div>
+
+              <div id="cumRangeTabs" class="flex items-center gap-1 bg-[#070709] p-0.5 rounded-lg border border-[#1B1B22] text-xs font-mono">
+                <button type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer"><span data-fast-type>7d</span></button>
+                <button type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer"><span data-fast-type>30d</span></button>
+                <button type="button" class="px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer"><span data-fast-type>90d</span></button>
+                <button type="button" class="px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] cursor-pointer"><span data-fast-type>All</span></button>
+              </div>
+            </div>
+
+            <div class="relative flex-1 min-h-[175px] mt-2 select-none">
+              <svg id="cumSvg" viewBox="0 0 600 175" class="w-full h-full block overflow-hidden" preserveAspectRatio="none"></svg>
+
+              <!-- Hover-only Frosted Tooltip -->
+              <div id="cumTooltip" class="hidden pointer-events-none absolute top-2 px-2.5 py-1.5 rounded-xl border border-white/10 bg-[#18181D]/95 backdrop-blur-md shadow-2xl transition-all duration-75 text-xs">
+                <div id="cumTipDate" class="text-[#A1A1AA] font-medium leading-tight"></div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-[#FAFAFA]"></span>
+                  <span class="text-[#D4D4D8]">Cumulative</span>
+                  <span id="cumTipVal" class="font-semibold text-[#FAFAFA] font-mono tabular-nums ml-1"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 5 (FULL-WIDTH CLEAN TRADE LOG): RECENT TRADES -->
+        <section class="float-card pitch-card rounded-2xl p-4" style="animation-delay: 360ms;">
+          <div class="flex items-center justify-between pb-2.5 border-b border-[#17171E]">
+            <div class="flex items-center gap-2">
+              <span data-fast-type class="text-sm font-semibold text-[#EDEDEF]">Recent Trades</span>
+              <span id="tradeCountBadge" class="px-1.5 py-0.5 rounded bg-white/[0.05] text-[#A1A1AA] font-mono text-xs">16</span>
+            </div>
+            <span id="tradeFilterHint" class="text-xs font-mono text-[#6E6E77]">Click any trade to review &amp; attach charts</span>
+          </div>
+
+          <div id="tabTrades" class="divide-y divide-[#15151C] mt-1"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- SLIDE-OVER TRADE ENRICHMENT DRAWER -->
+    <div id="drawerBackdrop" class="hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-30"></div>
+    <aside id="tradeDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-[360px] bg-[#09090C] border-l border-[#1E1E26] z-40 translate-x-full transition-transform duration-200 flex flex-col justify-between p-4">
+      <div class="space-y-3.5 overflow-y-auto thin-scroll pr-1">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#181820]">
+          <div>
+            <div id="drwTitle" class="text-sm font-bold text-[#FAFAFA] font-mono">NAS100 · LONG</div>
+            <div id="drwMeta" class="text-xs text-[#7D808A] font-mono">Dec 18 · 22:34 MNL · NY Open</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="drwPnl" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-xs font-semibold">+$87.50</span>
+            <button id="closeDrawerBtn" type="button" class="w-7 h-7 rounded-md bg-[#13131A] hover:bg-[#1C1C26] text-[#A1A1AA] text-xs cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-[#8A8A93] mb-1.5">Target R:R Plan</div>
+          <div id="rrSelector" class="grid grid-cols-3 gap-1.5 text-xs font-mono">
+            <button data-rr="1:1" type="button" class="py-1.5 rounded-lg border border-[#22222C] bg-[#0F0F14] text-[#A1A1AA] cursor-pointer">1 : 1</button>
+            <button data-rr="1:2" type="button" class="py-1.5 rounded-lg border border-[#F4F4F6] bg-[#181820] text-[#FAFAFA] font-semibold cursor-pointer">1 : 2</button>
+            <button data-rr="1:3" type="button" class="py-1.5 rounded-lg border border-[#22222C] bg-[#0F0F14] text-[#A1A1AA] cursor-pointer">1 : 3</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-[#8A8A93] mb-1.5">Setup Tag</div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" class="px-2.5 py-1 rounded-md bg-[#F4F4F6] text-[#050506] font-medium cursor-pointer">NY Open Sweep</button>
+            <button type="button" class="px-2.5 py-1 rounded-md bg-[#121218] border border-[#22222B] text-[#A1A1AA] cursor-pointer">15m FVG</button>
+            <button type="button" class="px-2.5 py-1 rounded-md bg-[#121218] border border-[#22222B] text-[#A1A1AA] cursor-pointer">BOS / Retest</button>
+            <button type="button" class="px-2.5 py-1 rounded-md bg-[#121218] border border-[#22222B] text-[#A1A1AA] cursor-pointer">ORB</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-[#8A8A93]">Rule Checklist</span>
+            <span id="discReadout" class="font-mono text-emerald-400">100% Discipline</span>
+          </div>
+          <div class="space-y-1.5 text-xs bg-[#0D0D12] p-2.5 rounded-lg border border-[#191922]">
+            <label class="flex items-center gap-2 cursor-pointer text-[#D4D4D8]">
+              <input type="checkbox" checked class="rule-chk accent-white" /> Waited for NY 9:30 liquidity sweep
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-[#D4D4D8]">
+              <input type="checkbox" checked class="rule-chk accent-white" /> Outside -5m/+5m USD Red-Folder window
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-[#D4D4D8]">
+              <input type="checkbox" checked class="rule-chk accent-white" /> Fixed SL set before entry (1:2+ R:R)
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-[#8A8A93] mb-1.5">Execution Psychology <span class="text-[#52525B]">(→ Journal &amp; Psychology)</span></div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Calm / Patient</span>
+            <span class="px-2 py-1 rounded bg-[#121218] text-[#7D808A] border border-[#202028]">Early Exit</span>
+            <span class="px-2 py-1 rounded bg-[#121218] text-[#7D808A] border border-[#202028]">FOMO</span>
+            <span class="px-2 py-1 rounded bg-[#121218] text-[#7D808A] border border-[#202028]">Revenge</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs text-[#8A8A93] mb-1.5">Chart Markup (⌘V Paste or Drop)</div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div class="h-16 rounded-lg border border-dashed border-[#2A2A36] bg-[#0D0D12] flex items-center justify-center text-[#6E6E77]">
+              + Entry Chart
+            </div>
+            <div class="h-16 rounded-lg border border-dashed border-[#2A2A36] bg-[#0D0D12] flex items-center justify-center text-[#6E6E77]">
+              + Exit Chart
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="saveDrawerBtn" type="button" class="w-full py-2 rounded-lg bg-[#F4F4F6] text-[#050506] text-xs font-semibold cursor-pointer hover:bg-white transition-colors">
+        Save Trade Review
+      </button>
+    </aside>
+
+  </div>
+
+  <script>
+    // 1. HEADER TYPEWRITER ("Trading Desk", cursor bar disappears upon completion)
+    const HEADER_TEXT = "Trading Desk";
+    let hdrTimer = null;
+
+    function runHeaderTypewriter() {
+      clearTimeout(hdrTimer);
+      const el = document.getElementById('typewriterText');
+      const cur = document.getElementById('headerCursor');
+      el.textContent = '';
+      cur.style.display = 'inline-block';
+      let i = 0;
+
+      function tick() {
+        if (i <= HEADER_TEXT.length) {
+          el.textContent = HEADER_TEXT.slice(0, i);
+          i++;
+          hdrTimer = setTimeout(tick, 46);
+        } else {
+          hdrTimer = setTimeout(() => { cur.style.display = 'none'; }, 160);
+        }
+      }
+      tick();
+    }
+
+    // 2. FAST ZERO-JITTER TYPING ON ALL LABELS
+    let fastTimers = [];
+    function esc(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function runFastTyping() {
+      fastTimers.forEach((t) => clearTimeout(t));
+      fastTimers = [];
+      document.querySelectorAll('[data-fast-type]').forEach((el, idx) => {
+        if (!el.dataset.origText) el.dataset.origText = el.textContent.trim();
+        const full = el.dataset.origText;
+        if (!full) return;
+        el.innerHTML = `<span style="opacity:0">${esc(full)}</span>`;
+        let pos = 0;
+        const start = setTimeout(() => {
+          function step() {
+            pos++;
+            if (pos < full.length) {
+              el.innerHTML = `${esc(full.slice(0, pos))}<span style="opacity:0">${esc(full.slice(pos))}</span>`;
+              fastTimers.push(setTimeout(step, 14));
+            } else {
+              el.textContent = full;
+            }
+          }
+          step();
+        }, 55 + Math.min(idx * 9, 300));
+        fastTimers.push(start);
+      });
+    }
+
+    // 3. COLLAPSIBLE SIDEBAR & PRIVACY MODE ($ -> R)
+    let collapsed = false;
+    let isPrivate = false;
+    let selectedDay = null;
+    const ONE_R = 25;
+
+    document.getElementById('collapseBtn').onclick = () => {
+      collapsed = !collapsed;
+      document.getElementById('sidebar').style.width = collapsed ? '56px' : '198px';
+      document.getElementById('collapseBtn').textContent = collapsed ? '»' : '«';
+      document.querySelectorAll('.nav-label').forEach((el) => {
+        el.style.display = collapsed ? 'none' : '';
+      });
+    };
+
+    function fmtUsdOrR(usd, signed = true) {
+      if (isPrivate) {
+        const r = (usd / ONE_R).toFixed(1);
+        return `${usd > 0 && signed ? '+' : ''}${r}R`;
+      }
+      const abs = Math.abs(usd).toFixed(usd % 1 === 0 ? 0 : 2);
+      if (usd === 0) return '$0';
+      return `${usd > 0 ? (signed ? '+$' : '$') : '-$'}${abs}`;
+    }
+
+    // 4. DECEMBER 2026 TRADES (Sum = +$342.50)
+    const TRADES = [
+      { id: 1,  day: 1,  date: 'Dec 1 · 22:36',  sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: 'NY Open Sweep', news: false },
+      { id: 2,  day: 2,  date: 'Dec 2 · 22:48',  sym: 'US30',   side: 'SHORT', rr: '1:2', pnl: 52.5,  setup: '15m FVG',       news: false },
+      { id: 3,  day: 2,  date: 'Dec 2 · 23:15',  sym: 'NAS100', side: 'LONG',  rr: '1:1', pnl: 25.0,  setup: 'BOS / Retest',  news: false },
+      { id: 4,  day: 4,  date: 'Dec 4 · 22:32',  sym: 'NAS100', side: 'LONG',  rr: '1:1', pnl: 0.0,   setup: 'ORB',           news: false },
+      { id: 5,  day: 7,  date: 'Dec 7 · 22:41',  sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: 'NY Open Sweep', news: false },
+      { id: 6,  day: 9,  date: 'Dec 9 · 21:31',  sym: 'US30',   side: 'SHORT', rr: '1:2', pnl: -25.0, setup: '15m FVG',       news: true  },
+      { id: 7,  day: 10, date: 'Dec 10 · 22:38', sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: 'NY Open Sweep', news: false },
+      { id: 8,  day: 11, date: 'Dec 11 · 23:04', sym: 'US30',   side: 'LONG',  rr: '1:1', pnl: 27.5,  setup: 'BOS / Retest',  news: false },
+      { id: 9,  day: 14, date: 'Dec 14 · 22:35', sym: 'NAS100', side: 'SHORT', rr: '1:2', pnl: -25.0, setup: 'ORB',           news: false },
+      { id: 10, day: 15, date: 'Dec 15 · 22:50', sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: '15m FVG',       news: false },
+      { id: 11, day: 15, date: 'Dec 15 · 23:22', sym: 'US30',   side: 'LONG',  rr: '1:1', pnl: -25.0, setup: 'BOS / Retest',  news: false },
+      { id: 12, day: 16, date: 'Dec 16 · 22:33', sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: 'NY Open Sweep', news: false },
+      { id: 13, day: 17, date: 'Dec 17 · 20:29', sym: 'US30',   side: 'SHORT', rr: '1:2', pnl: -25.0, setup: '15m FVG',       news: true  },
+      { id: 14, day: 17, date: 'Dec 17 · 22:45', sym: 'NAS100', side: 'LONG',  rr: '1:2', pnl: 50.0,  setup: 'NY Open Sweep', news: false },
+      { id: 15, day: 18, date: 'Dec 18 · 22:34', sym: 'NAS100', side: 'LONG',  rr: '1:3', pnl: 87.5,  setup: 'NY Open Sweep', news: false },
+      { id: 16, day: 18, date: 'Dec 18 · 23:12', sym: 'US30',   side: 'SHORT', rr: '1:2', pnl: -25.0, setup: 'ORB',           news: false }
+    ];
+
+    // 5. FULL-WIDTH SOLO MONTHLY CALENDAR
+    function renderCalendar(animate = true) {
+      const grid = document.getElementById('calendarGrid');
+      const startOffset = 2; // Tue Dec 1
+      const daysInMonth = 31;
+
+      const byDay = {};
+      TRADES.forEach((t) => {
+        if (!byDay[t.day]) byDay[t.day] = { pnl: 0, count: 0 };
+        byDay[t.day].pnl += t.pnl;
+        byDay[t.day].count += 1;
+      });
+
+      let html = '';
+      for (let wk = 0; wk < 5; wk++) {
+        let weekPnl = 0;
+        let weekTrades = 0;
+
+        for (let dow = 0; dow < 7; dow++) {
+          const cellIdx = wk * 7 + dow;
+          const dayNum = cellIdx - startOffset + 1;
+          const delay = animate ? `animation-delay:${180 + dow * 28 + wk * 22}ms;` : '';
+          const flow = animate ? 'cal-flow' : '';
+
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            html += `<div class="${flow} h-[74px] rounded-xl bg-[#08080A] border border-[#121216]" style="${delay}"></div>`;
+          } else {
+            const info = byDay[dayNum];
+            const isSel = selectedDay === dayNum;
+            const ringCls = isSel ? 'ring-1 ring-[#FAFAFA]' : '';
+
+            if (!info) {
+              html += `
+                <div class="${flow} h-[74px] rounded-xl bg-[#0E0E12] border border-[#17171E] p-2.5 flex flex-col justify-between" style="${delay}">
+                  <span class="text-xs font-mono text-[#52525B] self-end leading-none">${dayNum}</span>
+                </div>
+              `;
+            } else if (info.pnl > 0) {
+              weekPnl += info.pnl;
+              weekTrades += info.count;
+              html += `
+                <button data-day="${dayNum}" type="button" class="${flow} ${ringCls} h-[74px] rounded-xl p-2.5 flex flex-col justify-between text-right cursor-pointer transition-transform hover:scale-[1.015]" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.34);${delay}">
+                  <span class="text-xs font-mono text-emerald-300/80 self-end leading-none">${dayNum}</span>
+                  <div>
+                    <div class="text-xs md:text-sm font-bold font-mono text-emerald-400 leading-tight truncate">${fmtUsdOrR(info.pnl)}</div>
+                    <div class="text-xs text-emerald-200/60 leading-none mt-0.5">${info.count} ${info.count === 1 ? 'trade' : 'trades'}</div>
+                  </div>
+                </button>
+              `;
+            } else if (info.pnl < 0) {
+              weekPnl += info.pnl;
+              weekTrades += info.count;
+              html += `
+                <button data-day="${dayNum}" type="button" class="${flow} ${ringCls} h-[74px] rounded-xl p-2.5 flex flex-col justify-between text-right cursor-pointer transition-transform hover:scale-[1.015]" style="background:rgba(158,27,43,0.18);border:1px solid rgba(225,29,72,0.36);${delay}">
+                  <span class="text-xs font-mono text-rose-300/80 self-end leading-none">${dayNum}</span>
+                  <div>
+                    <div class="text-xs md:text-sm font-bold font-mono text-rose-400 leading-tight truncate">${fmtUsdOrR(info.pnl)}</div>
+                    <div class="text-xs text-rose-200/60 leading-none mt-0.5">${info.count} ${info.count === 1 ? 'trade' : 'trades'}</div>
+                  </div>
+                </button>
+              `;
+            } else {
+              weekTrades += info.count;
+              html += `
+                <button data-day="${dayNum}" type="button" class="${flow} ${ringCls} h-[74px] rounded-xl bg-[#121217] border border-[#24242F] p-2.5 flex flex-col justify-between text-right cursor-pointer" style="${delay}">
+                  <span class="text-xs font-mono text-[#8A8A93] self-end leading-none">${dayNum}</span>
+                  <div>
+                    <div class="text-xs md:text-sm font-bold font-mono text-[#D4D4D8] leading-tight">$0</div>
+                    <div class="text-xs text-[#6E6E77] leading-none mt-0.5">${info.count} trade</div>
+                  </div>
+                </button>
+              `;
+            }
+          }
+        }
+
+        const wkDelay = animate ? `animation-delay:${180 + 7 * 28 + wk * 22}ms;` : '';
+        const wkFlow = animate ? 'cal-flow' : '';
+        const wkVal = weekTrades === 0 ? '—' : fmtUsdOrR(weekPnl);
+        const wkCol = weekTrades === 0 ? 'text-[#52525B]' : (weekPnl >= 0 ? 'text-emerald-400' : 'text-rose-400');
+
+        html += `
+          <div class="${wkFlow} h-[74px] rounded-xl bg-[#0E0E13] border border-[#1A1A22] px-3 py-2 flex flex-col justify-center" style="${wkDelay}">
+            <div class="text-xs text-[#6E6E77] leading-none">Week ${wk + 1}</div>
+            <div class="text-xs md:text-sm font-bold font-mono ${wkCol} mt-1.5 truncate">${wkVal}</div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('button[data-day]').forEach((btn) => {
+        btn.onclick = () => {
+          const d = Number(btn.getAttribute('data-day'));
+          selectedDay = selectedDay === d ? null : d;
+          document.getElementById('clearDayFilter').classList.toggle('hidden', selectedDay === null);
+          renderCalendar(false);
+          renderTradesList();
+        };
+      });
+    }
+
+    document.getElementById('clearDayFilter').onclick = () => {
+      selectedDay = null;
+      document.getElementById('clearDayFilter').classList.add('hidden');
+      renderCalendar(false);
+      renderTradesList();
+    };
+
+    // 6. 5-AXIS EDGE SCORE RADAR (Row 4 Left)
+    function renderRadar(animate = true) {
+      const svg = document.getElementById('radarSvg');
+      const cx = 150, cy = 98, R = 64;
+      const axes = [
+        { label: 'Win %',         val: 0.78 },
+        { label: 'Profit factor', val: 0.85 },
+        { label: 'R:R (1:2+)',    val: 0.82 },
+        { label: 'Discipline',    val: 0.90 },
+        { label: 'Consistency',   val: 0.76 }
+      ];
+
+      const ptAt = (i, scale) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        return [cx + Math.cos(ang) * R * scale, cy + Math.sin(ang) * R * scale];
+      };
+
+      let out = '';
+      [0.33, 0.66, 1].forEach((s) => {
+        const poly = axes.map((_, i) => ptAt(i, s).map((n) => n.toFixed(1)).join(',')).join(' ');
+        out += `<polygon points="${poly}" fill="none" stroke="#22222C" stroke-width="1"/>`;
+      });
+
+      axes.forEach((a, i) => {
+        const [x, y] = ptAt(i, 1);
+        out += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#20202A" stroke-width="1"/>`;
+        const [lx, ly] = ptAt(i, 1.26);
+        const anchor = i === 0 ? 'middle' : (lx > cx ? 'start' : 'end');
+        out += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="#8A8A93" font-size="12">${a.label}</text>`;
+      });
+
+      const dataPts = axes.map((a, i) => ptAt(i, a.val).map((n) => n.toFixed(1)).join(',')).join(' ');
+      const animCls = animate ? 'class="radar-poly-flow"' : '';
+      out += `<g ${animCls}>`;
+      out += `<polygon points="${dataPts}" fill="#FFFFFF" fill-opacity="0.14" stroke="#E4E4E7" stroke-width="1.9"/>`;
+      axes.forEach((a, i) => {
+        const [px, py] = ptAt(i, a.val);
+        out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#FAFAFA"/>`;
+      });
+      out += `</g>`;
+
+      svg.innerHTML = out;
+    }
+
+    // 7. PRIORITIZED DAILY NET CUMULATIVE P&L CURVE (Row 4 Right — Front and Center)
+    const DAILY_CUM = [
+      { d: 'Start',  full: 'Nov 30', v: 0 },
+      { d: 'Dec 1',  full: 'Tue, Dec 1',  v: 50.0 },
+      { d: 'Dec 2',  full: 'Wed, Dec 2',  v: 127.5 },
+      { d: 'Dec 4',  full: 'Fri, Dec 4',  v: 127.5 },
+      { d: 'Dec 7',  full: 'Mon, Dec 7',  v: 177.5 },
+      { d: 'Dec 9',  full: 'Wed, Dec 9',  v: 152.5 },
+      { d: 'Dec 10', full: 'Thu, Dec 10', v: 202.5 },
+      { d: 'Dec 11', full: 'Fri, Dec 11', v: 230.0 },
+      { d: 'Dec 14', full: 'Mon, Dec 14', v: 205.0 },
+      { d: 'Dec 15', full: 'Tue, Dec 15', v: 230.0 },
+      { d: 'Dec 16', full: 'Wed, Dec 16', v: 280.0 },
+      { d: 'Dec 17', full: 'Thu, Dec 17', v: 305.0 },
+      { d: 'Dec 18', full: 'Fri, Dec 18', v: 342.5 }
+    ];
+    let cumHoverIdx = null;
+
+    function renderCumChart(animate = true) {
+      const svg = document.getElementById('cumSvg');
+      const W = 600, H = 175, padL = 48, padR = 14, padT = 10, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = 0, maxV = 380;
+
+      const xOf = (i) => padL + (i / (DAILY_CUM.length - 1)) * plotW;
+      const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
+
+      const pts = DAILY_CUM.map((pt, i) => [xOf(i), yOf(pt.v)]);
+      const line = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+      const area = `${line} L${pts[pts.length - 1][0].toFixed(1)},${H - padB} L${pts[0][0].toFixed(1)},${H - padB} Z`;
+
+      let out = `
+        <defs>
+          <linearGradient id="cumSmoke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+            <stop offset="78%" stop-color="#FFFFFF" stop-opacity="0.025"/>
+            <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      `;
+
+      out += `<path d="${area}" fill="url(#cumSmoke)"/>`;
+      if (animate) {
+        out += `<rect x="${padL}" y="0" width="${W - padL}" height="${H - padB + 2}" fill="#0B0B0D" class="cum-curtain-flow"/>`;
+      }
+
+      [0, 175, 350].forEach((lvl) => {
+        const yy = yOf(lvl).toFixed(1);
+        out += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="2 3"/>`;
+        out += `<text x="2" y="${Number(yy) + 4}" fill="#6E6E77" font-size="12" font-family="ui-monospace, monospace">${fmtUsdOrR(lvl, false)}</text>`;
+      });
+
+      const cls = animate ? 'class="curve-draw"' : '';
+      out += `<path d="${line}" pathLength="1" ${cls} fill="none" stroke="#E4E4E7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+      const tickIdx = [1, 4, 7, 10, 12];
+      const ax = cumHoverIdx !== null ? pts[cumHoverIdx][0] : -999;
+      tickIdx.forEach((idx) => {
+        if (idx === cumHoverIdx) return;
+        const tx = xOf(idx);
+        if (cumHoverIdx !== null && Math.abs(tx - ax) < 48) return;
+        out += `<text x="${tx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#7D808A" font-size="12">${DAILY_CUM[idx].d}</text>`;
+      });
+
+      const tip = document.getElementById('cumTooltip');
+      if (cumHoverIdx !== null) {
+        const [hx, hy] = pts[cumHoverIdx];
+        out += `<line x1="${hx.toFixed(1)}" y1="${padT}" x2="${hx.toFixed(1)}" y2="${H - padB}" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>`;
+        out += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5" fill="#0B0B0D" stroke="#FFFFFF" stroke-width="2"/>`;
+        out += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2" fill="#FFFFFF"/>`;
+
+        const pillW = 60, pillH = 20;
+        const pillX = Math.max(padL, Math.min(W - padR - pillW, hx - pillW / 2));
+        out += `<rect x="${pillX.toFixed(1)}" y="${H - 22}" width="${pillW}" height="${pillH}" rx="10" fill="#F4F4F5"/>`;
+        out += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#09090B" font-size="12" font-weight="600">${DAILY_CUM[cumHoverIdx].d}</text>`;
+
+        tip.classList.remove('hidden');
+        const pct = (hx / W) * 100;
+        tip.style.left = pct > 68 ? `${pct - 28}%` : `${Math.max(8, pct + 2)}%`;
+        document.getElementById('cumTipDate').textContent = DAILY_CUM[cumHoverIdx].full;
+        document.getElementById('cumTipVal').textContent = fmtUsdOrR(DAILY_CUM[cumHoverIdx].v);
+      } else {
+        tip.classList.add('hidden');
+      }
+
+      const colW = plotW / DAILY_CUM.length;
+      DAILY_CUM.forEach((_, i) => {
+        const rx = padL + i * colW - colW / 2;
+        out += `<rect data-cidx="${i}" x="${rx.toFixed(1)}" y="0" width="${colW.toFixed(1)}" height="${H}" fill="transparent" class="cursor-crosshair"/>`;
+      });
+
+      svg.innerHTML = out;
+
+      svg.querySelectorAll('rect[data-cidx]').forEach((r) => {
+        r.onmouseenter = () => {
+          cumHoverIdx = Number(r.getAttribute('data-cidx'));
+          renderCumChart(false);
+        };
+      });
+      svg.onmouseleave = () => {
+        cumHoverIdx = null;
+        renderCumChart(false);
+      };
+    }
+
+    document.querySelectorAll('#cumRangeTabs button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#cumRangeTabs button').forEach((b) => {
+          b.className = 'px-2.5 py-1 rounded-md text-[#7D808A] hover:text-white cursor-pointer';
+        });
+        btn.className = 'px-2.5 py-1 rounded-md bg-[#1C1C24] text-[#FAFAFA] cursor-pointer';
+        cumHoverIdx = null;
+        renderCumChart(true);
+      };
+    });
+
+    // 8. FULL-WIDTH RECENT TRADES LOG (Row 5)
+    function renderTradesList() {
+      const list = document.getElementById('tabTrades');
+      const rows = selectedDay ? TRADES.filter((t) => t.day === selectedDay) : [...TRADES].reverse();
+      document.getElementById('tradeCountBadge').textContent = String(rows.length);
+      document.getElementById('tradeFilterHint').textContent = selectedDay
+        ? `Filtered: Dec ${selectedDay} (${rows.length})`
+        : 'Click any trade to review & attach charts';
+
+      list.innerHTML = rows.map((t) => {
+        const col = t.pnl > 0 ? 'text-emerald-400' : (t.pnl < 0 ? 'text-rose-400' : 'text-[#A1A1AA]');
+        return `
+          <button data-trade-id="${t.id}" type="button" class="w-full py-2.5 px-2 flex items-center justify-between gap-3 text-xs hover:bg-white/[0.03] transition-colors cursor-pointer text-left rounded-lg">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-[#6E6E77] font-mono w-[96px] shrink-0">${t.date}</span>
+              <span class="font-mono font-semibold text-[#EDEDEF] w-[58px] shrink-0">${t.sym}</span>
+              <span class="text-xs font-mono px-1.5 py-0.5 rounded ${t.side === 'LONG' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}">${t.side}</span>
+              <span class="text-[#8A8A93] font-mono">${t.rr}</span>
+              <span class="hidden sm:inline text-[#6E6E77] truncate">${t.setup}</span>
+              ${t.news ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-xs">⚠ NEWS</span>' : ''}
+            </div>
+            <span class="font-mono font-semibold tabular-nums ${col} shrink-0">${fmtUsdOrR(t.pnl)}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('button[data-trade-id]').forEach((btn) => {
+        btn.onclick = () => openTradeDrawer(Number(btn.getAttribute('data-trade-id')));
+      });
+    }
+
+    // 9. SLIDE-OVER DRAWER & PRIVACY MODE
+    function openTradeDrawer(id) {
+      const t = TRADES.find((x) => x.id === id) || TRADES[14];
+      document.getElementById('drwTitle').textContent = `${t.sym} · ${t.side}`;
+      document.getElementById('drwMeta').textContent = `${t.date} MNL · ${t.setup}`;
+      const pnlEl = document.getElementById('drwPnl');
+      pnlEl.textContent = fmtUsdOrR(t.pnl);
+      pnlEl.className = `px-2 py-0.5 rounded font-mono text-xs font-semibold ${t.pnl >= 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`;
+
+      document.querySelectorAll('#rrSelector button').forEach((b) => {
+        const act = b.getAttribute('data-rr') === t.rr;
+        b.className = act
+          ? 'py-1.5 rounded-lg border border-[#F4F4F6] bg-[#181820] text-[#FAFAFA] font-semibold cursor-pointer'
+          : 'py-1.5 rounded-lg border border-[#22222C] bg-[#0F0F14] text-[#A1A1AA] cursor-pointer';
+      });
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('tradeDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('tradeDrawer').classList.add('translate-x-full');
+    }
+
+    document.getElementById('closeDrawerBtn').onclick = closeDrawer;
+    document.getElementById('saveDrawerBtn').onclick = closeDrawer;
+    document.getElementById('drawerBackdrop').onclick = closeDrawer;
+
+    document.querySelectorAll('#rrSelector button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#rrSelector button').forEach((b) => {
+          b.className = 'py-1.5 rounded-lg border border-[#22222C] bg-[#0F0F14] text-[#A1A1AA] cursor-pointer';
+        });
+        btn.className = 'py-1.5 rounded-lg border border-[#F4F4F6] bg-[#181820] text-[#FAFAFA] font-semibold cursor-pointer';
+      };
+    });
+
+    document.querySelectorAll('.rule-chk').forEach((chk) => {
+      chk.onchange = () => {
+        const all = document.querySelectorAll('.rule-chk');
+        const hit = [...all].filter((c) => c.checked).length;
+        const pct = Math.round((hit / all.length) * 100);
+        document.getElementById('discReadout').textContent = `${pct}% Discipline`;
+      };
+    });
+
+    document.getElementById('privacyBtn').onclick = (e) => {
+      isPrivate = !isPrivate;
+      e.currentTarget.style.color = isPrivate ? '#FAFAFA' : '#A1A1AA';
+      e.currentTarget.style.borderColor = isPrivate ? '#52525B' : '#1C1C24';
+
+      document.getElementById('kpiNetPnl').textContent = fmtUsdOrR(342.5);
+      document.getElementById('calMonthTotal').textContent = fmtUsdOrR(342.5);
+      document.getElementById('cumHeroVal').textContent = fmtUsdOrR(342.5);
+      document.getElementById('avgWinVal').textContent = fmtUsdOrR(53.5);
+      document.getElementById('avgLossVal').textContent = fmtUsdOrR(-25.0);
+
+      renderCalendar(false);
+      renderCumChart(false);
+      renderTradesList();
+    };
+
+    function playScreen2Intro() {
+      document.querySelectorAll('.float-card').forEach((c) => {
+        c.style.animation = 'none';
+        void c.offsetWidth;
+        c.style.animation = '';
+      });
+      cumHoverIdx = null;
+      renderCalendar(true);
+      renderRadar(true);
+      renderCumChart(true);
+      renderTradesList();
+      runHeaderTypewriter();
+      runFastTyping();
+    }
+
+    document.getElementById('replayIntroBtn').onclick = playScreen2Intro;
+    document.getElementById('syncBtn').onclick = playScreen2Intro;
+
+    playScreen2Intro();
+  </script>
+</body>
+</html>
